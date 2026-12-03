@@ -419,7 +419,7 @@ select 字段列表 from 表1 right [outer] join 表2 on 连接条件 ...;
 <meta property="og:url" content="https://Whitegveking.github.io/Whitegve-king.github.io/post/Web-hou-duan--Tlias-an-li---yuan-gong-guan-li.html">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/165184260?v=4&size=64">
 <title>Web后端-Tlias案例-员工管理</title>
-
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
 
 
 </head>
@@ -497,15 +497,14 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <li><strong>原因</strong>:目前上述的两张表，在数据库层面，并未建立关联，所以是无法保证数据的一致性和完整性的</li>
 <li><strong>解决方案</strong>：外键约束</li>
 </ul>
-<pre lang="mysql" class="notranslate"><code class="notranslate">-- 创建表时指定
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> 创建表时指定</span>
 create table 表名(
  字段名 数据类型,
  ...
- [constraint] [外键名称] foreign key (外键字段名) references 主表 (字段名)
+ [<span class="pl-k">constraint</span>] [外键名称] <span class="pl-k">foreign key</span> (外键字段名) <span class="pl-k">references</span> 主表 (字段名)
 );
--- 建完表后，添加外键
-alter table 表名 add constraint 外键名称 foreign key (外键字段名) references 主表(字段名);
-</code></pre>
+<span class="pl-c"><span class="pl-c">--</span> 建完表后，添加外键</span>
+<span class="pl-k">alter</span> <span class="pl-k">table</span> 表名 add <span class="pl-k">constraint</span> 外键名称 <span class="pl-k">foreign key</span> (外键字段名) <span class="pl-k">references</span> 主表(字段名);</pre></div>
 <h4>外键约束</h4>
 <p><strong>物理外键</strong></p>
 <p><strong>概念</strong>：使用<code class="notranslate">foreign key</code>定义外键关联另一张表</p>
@@ -515,8 +514,7 @@ alter table 表名 add constraint 外键名称 foreign key (外键字段名) ref
 <li>仅用于单节点数据库，不适用与分布式、集群场景</li>
 <li>容易引发数据库的死锁问题，消耗性能</li>
 </ol>
-<pre lang="mysql" class="notranslate"><code class="notranslate">alter table emp add constraint fk_emo_dept_id foreign key (dept_id) references dept(id);
-</code></pre>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">alter</span> <span class="pl-k">table</span> emp add <span class="pl-k">constraint</span> fk_emo_dept_id <span class="pl-k">foreign key</span> (dept_id) <span class="pl-k">references</span> dept(id);</pre></div>
 <p><strong>逻辑外键</strong></p>
 <p><strong>概念</strong>：在业务层逻辑中，解决外键关联</p>
 <p>通过逻辑外键就可以方便地解决物理外键的问题</p>
@@ -524,17 +522,16 @@ alter table 表名 add constraint 外键名称 foreign key (外键字段名) ref
 <p><strong>案例</strong>:用户 与身份证信息的关系</p>
 <p><strong>关系</strong>:一对一关系，多用于单表拆分，将一张表的基础字段放在一张表中，其他字段放在另一张表中，以提升操作效率</p>
 <p><strong>实现</strong>:在任意一方加入外键，关联另外一方的主键，并且设置外键为唯一的(UNIQUE)</p>
-<pre lang="mysql" class="notranslate"><code class="notranslate">create table tb_user_card(
-                             id int unsigned  primary key auto_increment comment 'ID',
-                             nationality varchar(10) not null comment '民族',
-                             birthday date not null comment '生日',
-                             idcard char(18) not null comment '身份证号',
-                             issued varchar(20) not null comment '签发机关',
-                             expire_begin date not null comment '有效期限-开始',
-                             expire_end date comment '有效期限-结束',
-                             user_id int unsigned not null unique comment '用户ID',
-                             constraint fk_user_id foreign key (user_id) references tb_user(id)
-</code></pre>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">create</span> <span class="pl-k">table</span> <span class="pl-en">tb_user_card</span>(
+                             id <span class="pl-k">int</span> unsigned  <span class="pl-k">primary key</span> auto_increment comment <span class="pl-s"><span class="pl-pds">'</span>ID<span class="pl-pds">'</span></span>,
+                             nationality <span class="pl-k">varchar</span>(<span class="pl-c1">10</span>) <span class="pl-k">not null</span> comment <span class="pl-s"><span class="pl-pds">'</span>民族<span class="pl-pds">'</span></span>,
+                             birthday <span class="pl-k">date</span> <span class="pl-k">not null</span> comment <span class="pl-s"><span class="pl-pds">'</span>生日<span class="pl-pds">'</span></span>,
+                             idcard <span class="pl-k">char</span>(<span class="pl-c1">18</span>) <span class="pl-k">not null</span> comment <span class="pl-s"><span class="pl-pds">'</span>身份证号<span class="pl-pds">'</span></span>,
+                             issued <span class="pl-k">varchar</span>(<span class="pl-c1">20</span>) <span class="pl-k">not null</span> comment <span class="pl-s"><span class="pl-pds">'</span>签发机关<span class="pl-pds">'</span></span>,
+                             expire_begin <span class="pl-k">date</span> <span class="pl-k">not null</span> comment <span class="pl-s"><span class="pl-pds">'</span>有效期限-开始<span class="pl-pds">'</span></span>,
+                             expire_end <span class="pl-k">date</span> comment <span class="pl-s"><span class="pl-pds">'</span>有效期限-结束<span class="pl-pds">'</span></span>,
+                             user_id <span class="pl-k">int</span> unsigned <span class="pl-k">not null</span> unique comment <span class="pl-s"><span class="pl-pds">'</span>用户ID<span class="pl-pds">'</span></span>,
+                             <span class="pl-k">constraint</span> fk_user_id <span class="pl-k">foreign key</span> (user_id) <span class="pl-k">references</span> tb_user(id)</pre></div>
 <h3>多对多</h3>
 <p><strong>案例</strong>:学生与课程的关系</p>
 <p><strong>关系</strong>:一个学生可以选修多门课程，一门课程也可以供多个学生选择</p>
@@ -565,64 +562,60 @@ alter table 表名 add constraint 外键名称 foreign key (外键字段名) ref
 <p>在上述的页面原型中，我们可以看到，每一个员工是归属于某一个部门的，而一个部门下可以有多个员工，所以部门与员工之间的关系是一对多的关系</p>
 <p>从页面员工中，我们可以看到，员工还有工作经历的信息而每一个员工，是可以添加多个工作经历的 所以，工作经历我们可以再设计一张表，而员工与员工的工作经历之间的关系，是一对多的关系</p>
 <p>那么，这里总共会涉及三张表，分别是：部门表、员工表、员工工作经历表</p>
-<pre lang="mysql" class="notranslate"><code class="notranslate">-- 部门表
-create table dept (
-  id int unsigned PRIMARY KEY AUTO_INCREMENT COMMENT 'ID, 主键',
-  name varchar(10) NOT NULL UNIQUE COMMENT '部门名称',
-  create_time datetime COMMENT '创建时间',
-  update_time datetime COMMENT '修改时间'
-) COMMENT '部门表';
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> 部门表</span>
+<span class="pl-k">create</span> <span class="pl-k">table</span> <span class="pl-en">dept</span> (
+  id <span class="pl-k">int</span> unsigned <span class="pl-k">PRIMARY KEY</span> AUTO_INCREMENT COMMENT <span class="pl-s"><span class="pl-pds">'</span>ID, 主键<span class="pl-pds">'</span></span>,
+  name <span class="pl-k">varchar</span>(<span class="pl-c1">10</span>) <span class="pl-k">NOT NULL</span> UNIQUE COMMENT <span class="pl-s"><span class="pl-pds">'</span>部门名称<span class="pl-pds">'</span></span>,
+  create_time datetime COMMENT <span class="pl-s"><span class="pl-pds">'</span>创建时间<span class="pl-pds">'</span></span>,
+  update_time datetime COMMENT <span class="pl-s"><span class="pl-pds">'</span>修改时间<span class="pl-pds">'</span></span>
+) COMMENT <span class="pl-s"><span class="pl-pds">'</span>部门表<span class="pl-pds">'</span></span>;
 
--- 员工表
-create table emp(
-    id int unsigned primary key auto_increment comment 'ID,主键',
-    username varchar(20) not null unique comment '用户名',
-    password varchar(50) default '123456' comment '密码',
-    name varchar(10) not null comment '姓名',
-    gender tinyint unsigned not null comment '性别, 1:男, 2:女',
-    phone char(11) not null unique comment '手机号',
-    job tinyint unsigned comment '职位, 1 班主任, 2 讲师 , 3 学工主管, 4 教研主管, 5 咨询师',
-    salary int unsigned comment '薪资',
-    image varchar(300) comment '头像',
-    entry_date date comment '入职日期',
-    dept_id int unsigned comment '部门ID',  -- 关联的是dept部门表的ID
-    create_time datetime comment '创建时间',
-    update_time datetime comment '修改时间'
-) comment '员工表';
+<span class="pl-c"><span class="pl-c">--</span> 员工表</span>
+<span class="pl-k">create</span> <span class="pl-k">table</span> <span class="pl-en">emp</span>(
+    id <span class="pl-k">int</span> unsigned <span class="pl-k">primary key</span> auto_increment comment <span class="pl-s"><span class="pl-pds">'</span>ID,主键<span class="pl-pds">'</span></span>,
+    username <span class="pl-k">varchar</span>(<span class="pl-c1">20</span>) <span class="pl-k">not null</span> unique comment <span class="pl-s"><span class="pl-pds">'</span>用户名<span class="pl-pds">'</span></span>,
+    password <span class="pl-k">varchar</span>(<span class="pl-c1">50</span>) default <span class="pl-s"><span class="pl-pds">'</span>123456<span class="pl-pds">'</span></span> comment <span class="pl-s"><span class="pl-pds">'</span>密码<span class="pl-pds">'</span></span>,
+    name <span class="pl-k">varchar</span>(<span class="pl-c1">10</span>) <span class="pl-k">not null</span> comment <span class="pl-s"><span class="pl-pds">'</span>姓名<span class="pl-pds">'</span></span>,
+    gender tinyint unsigned <span class="pl-k">not null</span> comment <span class="pl-s"><span class="pl-pds">'</span>性别, 1:男, 2:女<span class="pl-pds">'</span></span>,
+    phone <span class="pl-k">char</span>(<span class="pl-c1">11</span>) <span class="pl-k">not null</span> unique comment <span class="pl-s"><span class="pl-pds">'</span>手机号<span class="pl-pds">'</span></span>,
+    job tinyint unsigned comment <span class="pl-s"><span class="pl-pds">'</span>职位, 1 班主任, 2 讲师 , 3 学工主管, 4 教研主管, 5 咨询师<span class="pl-pds">'</span></span>,
+    salary <span class="pl-k">int</span> unsigned comment <span class="pl-s"><span class="pl-pds">'</span>薪资<span class="pl-pds">'</span></span>,
+    image <span class="pl-k">varchar</span>(<span class="pl-c1">300</span>) comment <span class="pl-s"><span class="pl-pds">'</span>头像<span class="pl-pds">'</span></span>,
+    entry_date <span class="pl-k">date</span> comment <span class="pl-s"><span class="pl-pds">'</span>入职日期<span class="pl-pds">'</span></span>,
+    dept_id <span class="pl-k">int</span> unsigned comment <span class="pl-s"><span class="pl-pds">'</span>部门ID<span class="pl-pds">'</span></span>,  <span class="pl-c"><span class="pl-c">--</span> 关联的是dept部门表的ID</span>
+    create_time datetime comment <span class="pl-s"><span class="pl-pds">'</span>创建时间<span class="pl-pds">'</span></span>,
+    update_time datetime comment <span class="pl-s"><span class="pl-pds">'</span>修改时间<span class="pl-pds">'</span></span>
+) comment <span class="pl-s"><span class="pl-pds">'</span>员工表<span class="pl-pds">'</span></span>;
 
--- 员工工作经历表
-create table emp_expr(
-    id int unsigned primary key auto_increment comment 'ID, 主键',
-    emp_id  int unsigned null comment '员工ID', -- 关联的是emp员工表的ID
-    begin  date null comment '开始时间',
-    end date null comment '结束时间',
-    company varchar(50) null comment '公司名称',
-    job varchar(50) null comment '职位'
-) comment '工作经历';
-</code></pre>
+<span class="pl-c"><span class="pl-c">--</span> 员工工作经历表</span>
+<span class="pl-k">create</span> <span class="pl-k">table</span> <span class="pl-en">emp_expr</span>(
+    id <span class="pl-k">int</span> unsigned <span class="pl-k">primary key</span> auto_increment comment <span class="pl-s"><span class="pl-pds">'</span>ID, 主键<span class="pl-pds">'</span></span>,
+    emp_id  <span class="pl-k">int</span> unsigned <span class="pl-k">null</span> comment <span class="pl-s"><span class="pl-pds">'</span>员工ID<span class="pl-pds">'</span></span>, <span class="pl-c"><span class="pl-c">--</span> 关联的是emp员工表的ID</span>
+    <span class="pl-k">begin</span>  <span class="pl-k">date</span> <span class="pl-k">null</span> comment <span class="pl-s"><span class="pl-pds">'</span>开始时间<span class="pl-pds">'</span></span>,
+    end <span class="pl-k">date</span> <span class="pl-k">null</span> comment <span class="pl-s"><span class="pl-pds">'</span>结束时间<span class="pl-pds">'</span></span>,
+    company <span class="pl-k">varchar</span>(<span class="pl-c1">50</span>) <span class="pl-k">null</span> comment <span class="pl-s"><span class="pl-pds">'</span>公司名称<span class="pl-pds">'</span></span>,
+    job <span class="pl-k">varchar</span>(<span class="pl-c1">50</span>) <span class="pl-k">null</span> comment <span class="pl-s"><span class="pl-pds">'</span>职位<span class="pl-pds">'</span></span>
+) comment <span class="pl-s"><span class="pl-pds">'</span>工作经历<span class="pl-pds">'</span></span>;</pre></div>
 <h2>多表查询</h2>
 <p>查询时从多张表中获取所需数据</p>
 <p>单表查询的SQL语句：select  字段列表  from  表名;</p>
 <p>那么要执行多表查询，只需要使用逗号分隔多张表即可，如： select   字段列表  from  表1, 表2;而这会导致表1和表2的所有字段进行组合，会出现表一记录数×表二记录数条记录，这种现象称之为<strong>笛卡尔积</strong></p>
 <h3>内连接</h3>
 <p>内连接查询的是两张表交集部分的数据</p>
-<pre lang="mysql" class="notranslate"><code class="notranslate">-- 1.隐式内连接
-select 字段列表from 表1，表2 where 连接条件...;
--- 2.显式内连接
-select 字段列表from 表1 [inner] join 表2 on 连接条件...
-</code></pre>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> 1.隐式内连接</span>
+<span class="pl-k">select</span> 字段列表<span class="pl-k">from</span> 表<span class="pl-c1">1</span>，表<span class="pl-c1">2</span> <span class="pl-k">where</span> 连接条件...;
+<span class="pl-c"><span class="pl-c">--</span> 2.显式内连接</span>
+<span class="pl-k">select</span> 字段列表<span class="pl-k">from</span> 表<span class="pl-c1">1</span> [inner] <span class="pl-k">join</span> 表<span class="pl-c1">2</span> <span class="pl-k">on</span> 连接条件...</pre></div>
 <div class="markdown-alert markdown-alert-caution"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-stop mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Caution</p>
 <p>一旦为表指定了别名，就要通过别名来指定字段名，而不能再使用表名了</p>
 </div>
 <h3>左外连接</h3>
-<pre lang="mysql" class="notranslate"><code class="notranslate">-- 1.左外连接
-select 字段列表 from 表1 left [outer] join 表2 on 连接条件 ...;
-</code></pre>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> 1.左外连接</span>
+<span class="pl-k">select</span> 字段列表 <span class="pl-k">from</span> 表<span class="pl-c1">1</span> left [outer] <span class="pl-k">join</span> 表<span class="pl-c1">2</span> <span class="pl-k">on</span> 连接条件 ...;</pre></div>
 <p>左外连接相当于查询表1(左表)的所有数据，当然也包含表1和表2交集部分的数据</p>
 <h3>右外连接</h3>
-<pre lang="mysql" class="notranslate"><code class="notranslate">-- 2.右外连接
-select 字段列表 from 表1 right [outer] join 表2 on 连接条件 ...;
-</code></pre>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> 2.右外连接</span>
+<span class="pl-k">select</span> 字段列表 <span class="pl-k">from</span> 表<span class="pl-c1">1</span> right [outer] <span class="pl-k">join</span> 表<span class="pl-c1">2</span> <span class="pl-k">on</span> 连接条件 ...;</pre></div>
 <p>右外连接相当于查询表2(右表)的所有数据，当然也包含表1和表2交集部分的数据</p>
 <div class="markdown-alert markdown-alert-caution"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-stop mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Caution</p>
 <p>左外连接和右外连接是可以相互替换的，只需要调整连接查询时SQL语句中表的先后顺序就可以了。而日常开发使用时，更偏向于左外连接。</p>
@@ -658,27 +651,25 @@ select 字段列表 from 表1 right [outer] join 表2 on 连接条件 ...;
 <ul>
 <li>案例1：查询 最早入职 的员工信息</li>
 </ul>
-<pre lang="SQL" class="notranslate"><code class="notranslate">-- 1. 查询最早的入职时间
-select min(entry_date) from emp;  -- 结果: 2000-01-01
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> 1. 查询最早的入职时间</span>
+<span class="pl-k">select</span> <span class="pl-c1">min</span>(entry_date) <span class="pl-k">from</span> emp;  <span class="pl-c"><span class="pl-c">--</span> 结果: 2000-01-01</span>
 
--- 2. 查询入职时间 = 最早入职时间的员工信息
-select * from emp where entry_date = '2000-01-01';
+<span class="pl-c"><span class="pl-c">--</span> 2. 查询入职时间 = 最早入职时间的员工信息</span>
+<span class="pl-k">select</span> <span class="pl-k">*</span> <span class="pl-k">from</span> emp <span class="pl-k">where</span> entry_date <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>2000-01-01<span class="pl-pds">'</span></span>;
 
--- 3. 合并为一条SQL
-select * from emp where entry_date = (select min(entry_date) from emp);
-</code></pre>
+<span class="pl-c"><span class="pl-c">--</span> 3. 合并为一条SQL</span>
+<span class="pl-k">select</span> <span class="pl-k">*</span> <span class="pl-k">from</span> emp <span class="pl-k">where</span> entry_date <span class="pl-k">=</span> (<span class="pl-k">select</span> <span class="pl-c1">min</span>(entry_date) <span class="pl-k">from</span> emp);</pre></div>
 <ul>
 <li>案例2：查询在 阮小五 入职之后入职的员工信息</li>
 </ul>
-<pre lang="SQL" class="notranslate"><code class="notranslate">-- 1. 查询 "阮小五" 的入职日期
-select entry_date from emp where name = '阮小五'; -- 结果: 2015-01-01
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> 1. 查询 "阮小五" 的入职日期</span>
+<span class="pl-k">select</span> entry_date <span class="pl-k">from</span> emp <span class="pl-k">where</span> name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>阮小五<span class="pl-pds">'</span></span>; <span class="pl-c"><span class="pl-c">--</span> 结果: 2015-01-01</span>
 
--- 2. 根据上述查询到的这个入职日期, 查询在该日期之后入职的员工信息
-select * from emp where entry_date &gt; '2015-01-01';
+<span class="pl-c"><span class="pl-c">--</span> 2. 根据上述查询到的这个入职日期, 查询在该日期之后入职的员工信息</span>
+<span class="pl-k">select</span> <span class="pl-k">*</span> <span class="pl-k">from</span> emp <span class="pl-k">where</span> entry_date <span class="pl-k">&gt;</span> <span class="pl-s"><span class="pl-pds">'</span>2015-01-01<span class="pl-pds">'</span></span>;
 
--- 3. 合并SQL为一条SQL
-select * from emp where entry_date &gt; (select entry_date from emp where name = '阮小五');
-</code></pre>
+<span class="pl-c"><span class="pl-c">--</span> 3. 合并SQL为一条SQL</span>
+<span class="pl-k">select</span> <span class="pl-k">*</span> <span class="pl-k">from</span> emp <span class="pl-k">where</span> entry_date <span class="pl-k">&gt;</span> (<span class="pl-k">select</span> entry_date <span class="pl-k">from</span> emp <span class="pl-k">where</span> name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>阮小五<span class="pl-pds">'</span></span>);</pre></div>
 <h4>列子查询</h4>
 <p>子查询返回的结果是一列(可以是多行)，这种子查询称为列子查询。</p>
 <p>常用的操作符：</p>
@@ -703,74 +694,66 @@ select * from emp where entry_date &gt; (select entry_date from emp where name =
 <ul>
 <li>案例1：查询 "教研部" 和 "咨询部" 的所有员工信息</li>
 </ul>
-<pre lang="SQL" class="notranslate"><code class="notranslate">-- 1. 查询 "教研部" 和 "咨询部" 的部门ID
-select id from dept where name = '教研部' or name = '咨询部'; -- 结果: 3,2
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> 1. 查询 "教研部" 和 "咨询部" 的部门ID</span>
+<span class="pl-k">select</span> id <span class="pl-k">from</span> dept <span class="pl-k">where</span> name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>教研部<span class="pl-pds">'</span></span> <span class="pl-k">or</span> name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>咨询部<span class="pl-pds">'</span></span>; <span class="pl-c"><span class="pl-c">--</span> 结果: 3,2</span>
 
--- 2. 根据上面查询出来的部门ID, 查询员工信息
-select * from emp where dept_id in(3,2);
+<span class="pl-c"><span class="pl-c">--</span> 2. 根据上面查询出来的部门ID, 查询员工信息</span>
+<span class="pl-k">select</span> <span class="pl-k">*</span> <span class="pl-k">from</span> emp <span class="pl-k">where</span> dept_id <span class="pl-k">in</span>(<span class="pl-c1">3</span>,<span class="pl-c1">2</span>);
 
--- 3. 合并SQL为一条SQL语句
-select * from emp where dept_id in (select id from dept where name = '教研部' or name = '咨询部');
-</code></pre>
+<span class="pl-c"><span class="pl-c">--</span> 3. 合并SQL为一条SQL语句</span>
+<span class="pl-k">select</span> <span class="pl-k">*</span> <span class="pl-k">from</span> emp <span class="pl-k">where</span> dept_id <span class="pl-k">in</span> (<span class="pl-k">select</span> id <span class="pl-k">from</span> dept <span class="pl-k">where</span> name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>教研部<span class="pl-pds">'</span></span> <span class="pl-k">or</span> name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>咨询部<span class="pl-pds">'</span></span>);</pre></div>
 <h4>行子查询</h4>
 <p>子查询返回的结果是一行(可以是多列)，这种子查询称为行子查询。</p>
 <p>常用的操作符：= 、&lt;&gt; 、IN 、NOT IN</p>
 <ul>
 <li>案例1：查询与 "李忠" 的薪资 及 职位都相同的员工信息</li>
 </ul>
-<pre lang="SQL" class="notranslate"><code class="notranslate">-- 1. 查询 "李忠" 的薪资和职位
-select salary , job from emp where name = '李忠'; -- 结果: 5000, 5
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> 1. 查询 "李忠" 的薪资和职位</span>
+<span class="pl-k">select</span> salary , job <span class="pl-k">from</span> emp <span class="pl-k">where</span> name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>李忠<span class="pl-pds">'</span></span>; <span class="pl-c"><span class="pl-c">--</span> 结果: 5000, 5</span>
 
--- 2. 根据上述查询到的薪资和职位 , 查询对应员工的信息
-select * from emp where (salary, job) = (5000,5);
+<span class="pl-c"><span class="pl-c">--</span> 2. 根据上述查询到的薪资和职位 , 查询对应员工的信息</span>
+<span class="pl-k">select</span> <span class="pl-k">*</span> <span class="pl-k">from</span> emp <span class="pl-k">where</span> (salary, job) <span class="pl-k">=</span> (<span class="pl-c1">5000</span>,<span class="pl-c1">5</span>);
 
--- 3. 将两条SQL合并为一条SQL
-select * from emp where (salary, job) = (select salary , job from emp where name = '李忠');
-</code></pre>
+<span class="pl-c"><span class="pl-c">--</span> 3. 将两条SQL合并为一条SQL</span>
+<span class="pl-k">select</span> <span class="pl-k">*</span> <span class="pl-k">from</span> emp <span class="pl-k">where</span> (salary, job) <span class="pl-k">=</span> (<span class="pl-k">select</span> salary , job <span class="pl-k">from</span> emp <span class="pl-k">where</span> name <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>李忠<span class="pl-pds">'</span></span>);</pre></div>
 <h4>表子查询</h4>
 <p>子查询返回的结果是多行多列，常作为临时表，这种子查询称为<strong>表子查询</strong>。</p>
 <ul>
 <li>案例：<em>获取每个部门中薪资最高的员工信息</em></li>
 </ul>
-<pre lang="SQL" class="notranslate"><code class="notranslate">-- a. 获取每个部门的最高薪资
-select dept_id, max(salary) from emp group by dept_id;
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> a. 获取每个部门的最高薪资</span>
+<span class="pl-k">select</span> dept_id, <span class="pl-c1">max</span>(salary) <span class="pl-k">from</span> emp <span class="pl-k">group by</span> dept_id;
 
--- b. 查询每个部门中薪资最高的员工信息
-select * from emp e , (select dept_id, max(salary) max_sal from emp group by dept_id) a
-    where e.dept_id = a.dept_id and e.salary = a.max_sal;
-</code></pre>
+<span class="pl-c"><span class="pl-c">--</span> b. 查询每个部门中薪资最高的员工信息</span>
+<span class="pl-k">select</span> <span class="pl-k">*</span> <span class="pl-k">from</span> emp e , (<span class="pl-k">select</span> dept_id, <span class="pl-c1">max</span>(salary) max_sal <span class="pl-k">from</span> emp <span class="pl-k">group by</span> dept_id) a
+    <span class="pl-k">where</span> <span class="pl-c1">e</span>.<span class="pl-c1">dept_id</span> <span class="pl-k">=</span> <span class="pl-c1">a</span>.<span class="pl-c1">dept_id</span> <span class="pl-k">and</span> <span class="pl-c1">e</span>.<span class="pl-c1">salary</span> <span class="pl-k">=</span> <span class="pl-c1">a</span>.<span class="pl-c1">max_sal</span>;</pre></div>
 <h4>案例</h4>
 <p>根据需求，完成多表查询的SQL语句的编写。</p>
 <ul>
 <li>查询 "教研部" 性别为 男，且在 "2011-05-01" 之后入职的员工信息 。</li>
 </ul>
-<pre lang="SQL" class="notranslate"><code class="notranslate">select e.* from emp as e , dept as d where e.dept_id = d.id and d.name = '教研部' and e.gender = 1 and e.entry_date &gt; '2011-05-01';
-</code></pre>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">select</span> e.<span class="pl-k">*</span> <span class="pl-k">from</span> emp <span class="pl-k">as</span> e , dept <span class="pl-k">as</span> d <span class="pl-k">where</span> <span class="pl-c1">e</span>.<span class="pl-c1">dept_id</span> <span class="pl-k">=</span> <span class="pl-c1">d</span>.<span class="pl-c1">id</span> <span class="pl-k">and</span> <span class="pl-c1">d</span>.<span class="pl-c1">name</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>教研部<span class="pl-pds">'</span></span> <span class="pl-k">and</span> <span class="pl-c1">e</span>.<span class="pl-c1">gender</span> <span class="pl-k">=</span> <span class="pl-c1">1</span> <span class="pl-k">and</span> <span class="pl-c1">e</span>.<span class="pl-c1">entry_date</span> <span class="pl-k">&gt;</span> <span class="pl-s"><span class="pl-pds">'</span>2011-05-01<span class="pl-pds">'</span></span>;</pre></div>
 <ul>
 <li>查询工资 低于公司平均工资的 且 性别为男 的员工信息 。</li>
 </ul>
-<pre lang="SQL" class="notranslate"><code class="notranslate">select e.* from emp as e , dept as d where e.dept_id = d.id and e.salary &lt; (select avg(salary) from emp) and e.gender = 1;
-</code></pre>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">select</span> e.<span class="pl-k">*</span> <span class="pl-k">from</span> emp <span class="pl-k">as</span> e , dept <span class="pl-k">as</span> d <span class="pl-k">where</span> <span class="pl-c1">e</span>.<span class="pl-c1">dept_id</span> <span class="pl-k">=</span> <span class="pl-c1">d</span>.<span class="pl-c1">id</span> <span class="pl-k">and</span> <span class="pl-c1">e</span>.<span class="pl-c1">salary</span> <span class="pl-k">&lt;</span> (<span class="pl-k">select</span> <span class="pl-c1">avg</span>(salary) <span class="pl-k">from</span> emp) <span class="pl-k">and</span> <span class="pl-c1">e</span>.<span class="pl-c1">gender</span> <span class="pl-k">=</span> <span class="pl-c1">1</span>;</pre></div>
 <ul>
 <li>查询部门人数超过 10 人的部门名称 。</li>
 </ul>
-<pre lang="SQL" class="notranslate"><code class="notranslate">select d.name , count(*) from emp as e , dept as d where e.dept_id = d.id group by d.name having count(*) &gt; 10;
-</code></pre>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">select</span> <span class="pl-c1">d</span>.<span class="pl-c1">name</span> , <span class="pl-c1">count</span>(<span class="pl-k">*</span>) <span class="pl-k">from</span> emp <span class="pl-k">as</span> e , dept <span class="pl-k">as</span> d <span class="pl-k">where</span> <span class="pl-c1">e</span>.<span class="pl-c1">dept_id</span> <span class="pl-k">=</span> <span class="pl-c1">d</span>.<span class="pl-c1">id</span> <span class="pl-k">group by</span> <span class="pl-c1">d</span>.<span class="pl-c1">name</span> <span class="pl-k">having</span> <span class="pl-c1">count</span>(<span class="pl-k">*</span>) <span class="pl-k">&gt;</span> <span class="pl-c1">10</span>;</pre></div>
 <ul>
 <li>查询在 "2010-05-01" 后入职，且薪资高于 10000 的 "教研部" 员工信息，并根据薪资倒序排序。</li>
 </ul>
-<pre lang="SQL" class="notranslate"><code class="notranslate">select * from emp e , dept d where e.dept_id = d.id and e.entry_date &gt; '2010-05-01' and e.salary &gt; 10000 and d.name = '教研部' order by e.salary desc;
-</code></pre>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">select</span> <span class="pl-k">*</span> <span class="pl-k">from</span> emp e , dept d <span class="pl-k">where</span> <span class="pl-c1">e</span>.<span class="pl-c1">dept_id</span> <span class="pl-k">=</span> <span class="pl-c1">d</span>.<span class="pl-c1">id</span> <span class="pl-k">and</span> <span class="pl-c1">e</span>.<span class="pl-c1">entry_date</span> <span class="pl-k">&gt;</span> <span class="pl-s"><span class="pl-pds">'</span>2010-05-01<span class="pl-pds">'</span></span> <span class="pl-k">and</span> <span class="pl-c1">e</span>.<span class="pl-c1">salary</span> <span class="pl-k">&gt;</span> <span class="pl-c1">10000</span> <span class="pl-k">and</span> <span class="pl-c1">d</span>.<span class="pl-c1">name</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">'</span>教研部<span class="pl-pds">'</span></span> <span class="pl-k">order by</span> <span class="pl-c1">e</span>.<span class="pl-c1">salary</span> <span class="pl-k">desc</span>;</pre></div>
 <ul>
 <li>查询工资 低于本部门平均工资的员工信息 。【难】</li>
 </ul>
-<pre lang="SQL" class="notranslate"><code class="notranslate">-- 5.1 查询每个部门的平均工资
-select dept_id, avg(salary) avg_sal from emp group by dept_id;
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> 5.1 查询每个部门的平均工资</span>
+<span class="pl-k">select</span> dept_id, <span class="pl-c1">avg</span>(salary) avg_sal <span class="pl-k">from</span> emp <span class="pl-k">group by</span> dept_id;
 
--- 5.2 查询工资 低于本部门平均工资 的员工信息 。
-select e.* from emp e , (select dept_id, avg(salary) avg_sal from emp group by dept_id) as a
-          where e.dept_id = a.dept_id and e.salary &lt; a.avg_sal;
-</code></pre>
+<span class="pl-c"><span class="pl-c">--</span> 5.2 查询工资 低于本部门平均工资 的员工信息 。</span>
+<span class="pl-k">select</span> e.<span class="pl-k">*</span> <span class="pl-k">from</span> emp e , (<span class="pl-k">select</span> dept_id, <span class="pl-c1">avg</span>(salary) avg_sal <span class="pl-k">from</span> emp <span class="pl-k">group by</span> dept_id) <span class="pl-k">as</span> a
+          <span class="pl-k">where</span> <span class="pl-c1">e</span>.<span class="pl-c1">dept_id</span> <span class="pl-k">=</span> <span class="pl-c1">a</span>.<span class="pl-c1">dept_id</span> <span class="pl-k">and</span> <span class="pl-c1">e</span>.<span class="pl-c1">salary</span> <span class="pl-k">&lt;</span> <span class="pl-c1">a</span>.<span class="pl-c1">avg_sal</span>;</pre></div>
 <h2>分页查询</h2>
 <h3>一、后端代码结构（员工管理）</h3>
 <p>员工管理模块采用 <strong>Spring Boot + MyBatis + MySQL</strong> 分层架构：</p>
@@ -815,88 +798,83 @@ select e.* from emp e , (select dept_id, avg(salary) avg_sal from emp group by d
 <li><strong>emp 员工表</strong>：通过 <code class="notranslate">dept_id</code> 关联 dept 主键</li>
 <li><strong>emp_expr 员工工作经历表</strong>：一个员工可有多条工作经历</li>
 </ul>
-<pre lang="mysql" class="notranslate"><code class="notranslate">-- 员工表
-create table emp (
-  id int unsigned primary key auto_increment comment 'ID,主键',
-  username varchar(20) not null unique comment '用户名',
-  password varchar(32) default '123456' comment '密码',
-  name varchar(10) not null comment '姓名',
-  gender tinyint unsigned not null comment '性别, 1:男, 2:女',
-  phone varchar(11) comment '手机号',
-  job tinyint unsigned comment '职位, 1:班主任,2:讲师,3:学工主管,4:教研主管,5:咨询师',
-  salary int unsigned comment '薪资',
-  image varchar(255) comment '头像',
-  entry_date date comment '入职日期',
-  dept_id int unsigned comment '部门ID（逻辑外键）',
-  create_time datetime comment '创建时间',
-  update_time datetime comment '修改时间'
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> 员工表</span>
+<span class="pl-k">create</span> <span class="pl-k">table</span> <span class="pl-en">emp</span> (
+  id <span class="pl-k">int</span> unsigned <span class="pl-k">primary key</span> auto_increment comment <span class="pl-s"><span class="pl-pds">'</span>ID,主键<span class="pl-pds">'</span></span>,
+  username <span class="pl-k">varchar</span>(<span class="pl-c1">20</span>) <span class="pl-k">not null</span> unique comment <span class="pl-s"><span class="pl-pds">'</span>用户名<span class="pl-pds">'</span></span>,
+  password <span class="pl-k">varchar</span>(<span class="pl-c1">32</span>) default <span class="pl-s"><span class="pl-pds">'</span>123456<span class="pl-pds">'</span></span> comment <span class="pl-s"><span class="pl-pds">'</span>密码<span class="pl-pds">'</span></span>,
+  name <span class="pl-k">varchar</span>(<span class="pl-c1">10</span>) <span class="pl-k">not null</span> comment <span class="pl-s"><span class="pl-pds">'</span>姓名<span class="pl-pds">'</span></span>,
+  gender tinyint unsigned <span class="pl-k">not null</span> comment <span class="pl-s"><span class="pl-pds">'</span>性别, 1:男, 2:女<span class="pl-pds">'</span></span>,
+  phone <span class="pl-k">varchar</span>(<span class="pl-c1">11</span>) comment <span class="pl-s"><span class="pl-pds">'</span>手机号<span class="pl-pds">'</span></span>,
+  job tinyint unsigned comment <span class="pl-s"><span class="pl-pds">'</span>职位, 1:班主任,2:讲师,3:学工主管,4:教研主管,5:咨询师<span class="pl-pds">'</span></span>,
+  salary <span class="pl-k">int</span> unsigned comment <span class="pl-s"><span class="pl-pds">'</span>薪资<span class="pl-pds">'</span></span>,
+  image <span class="pl-k">varchar</span>(<span class="pl-c1">255</span>) comment <span class="pl-s"><span class="pl-pds">'</span>头像<span class="pl-pds">'</span></span>,
+  entry_date <span class="pl-k">date</span> comment <span class="pl-s"><span class="pl-pds">'</span>入职日期<span class="pl-pds">'</span></span>,
+  dept_id <span class="pl-k">int</span> unsigned comment <span class="pl-s"><span class="pl-pds">'</span>部门ID（逻辑外键）<span class="pl-pds">'</span></span>,
+  create_time datetime comment <span class="pl-s"><span class="pl-pds">'</span>创建时间<span class="pl-pds">'</span></span>,
+  update_time datetime comment <span class="pl-s"><span class="pl-pds">'</span>修改时间<span class="pl-pds">'</span></span>
 );
 
--- 员工工作经历表
-create table emp_expr (
-  id int unsigned primary key auto_increment comment 'ID,主键',
-  emp_id int unsigned comment '员工ID（逻辑外键）',
-  begin_date date comment '开始时间',
-  end_date date comment '结束时间',
-  company varchar(50) comment '公司名称',
-  job varchar(50) comment '职位'
-);
-</code></pre>
+<span class="pl-c"><span class="pl-c">--</span> 员工工作经历表</span>
+<span class="pl-k">create</span> <span class="pl-k">table</span> <span class="pl-en">emp_expr</span> (
+  id <span class="pl-k">int</span> unsigned <span class="pl-k">primary key</span> auto_increment comment <span class="pl-s"><span class="pl-pds">'</span>ID,主键<span class="pl-pds">'</span></span>,
+  emp_id <span class="pl-k">int</span> unsigned comment <span class="pl-s"><span class="pl-pds">'</span>员工ID（逻辑外键）<span class="pl-pds">'</span></span>,
+  begin_date <span class="pl-k">date</span> comment <span class="pl-s"><span class="pl-pds">'</span>开始时间<span class="pl-pds">'</span></span>,
+  end_date <span class="pl-k">date</span> comment <span class="pl-s"><span class="pl-pds">'</span>结束时间<span class="pl-pds">'</span></span>,
+  company <span class="pl-k">varchar</span>(<span class="pl-c1">50</span>) comment <span class="pl-s"><span class="pl-pds">'</span>公司名称<span class="pl-pds">'</span></span>,
+  job <span class="pl-k">varchar</span>(<span class="pl-c1">50</span>) comment <span class="pl-s"><span class="pl-pds">'</span>职位<span class="pl-pds">'</span></span>
+);</pre></div>
 <h3>三、已实现的分页查询接口</h3>
 <p>当前员工模块只实现了分页查询，其余待开发。</p>
 <p><strong><code class="notranslate">EmpController</code>（表现层）</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">@Slf4j
-@RequestMapping("/emps")
-@RestController
-public class EmpController {
-    @Autowired
-    private EmpServiceImpl empServiceImpl;   // 直接注入实现类
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Slf4j</span>
+<span class="pl-c1">@</span><span class="pl-c1">RequestMapping</span>(<span class="pl-s">"/emps"</span>)
+<span class="pl-c1">@</span><span class="pl-c1">RestController</span>
+<span class="pl-k">public</span> <span class="pl-k">class</span> <span class="pl-smi">EmpController</span> {
+    <span class="pl-c1">@</span><span class="pl-c1">Autowired</span>
+    <span class="pl-k">private</span> <span class="pl-smi">EmpServiceImpl</span> <span class="pl-s1">empServiceImpl</span>;   <span class="pl-c">// 直接注入实现类</span>
 
-    @GetMapping
-    public PageResult&lt;Emp&gt; page(Integer page, Integer pageSize){
-        log.info("分页查询： {},{}",page,pageSize);
-        return empServiceImpl.page(page, pageSize);
+    <span class="pl-c1">@</span><span class="pl-c1">GetMapping</span>
+    <span class="pl-k">public</span> <span class="pl-smi">PageResult</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-en">page</span>(<span class="pl-smi">Integer</span> <span class="pl-s1">page</span>, <span class="pl-smi">Integer</span> <span class="pl-s1">pageSize</span>){
+        <span class="pl-s1">log</span>.<span class="pl-en">info</span>(<span class="pl-s">"分页查询： {},{}"</span>,<span class="pl-s1">page</span>,<span class="pl-s1">pageSize</span>);
+        <span class="pl-k">return</span> <span class="pl-s1">empServiceImpl</span>.<span class="pl-en">page</span>(<span class="pl-s1">page</span>, <span class="pl-s1">pageSize</span>);
     }
-}
-</code></pre>
+}</pre></div>
 <p><strong><code class="notranslate">EmpServiceImpl</code>（业务层）</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">@Service
-public class EmpServiceImpl {
-    @Autowired
-    private EmpMapper empMapper;
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Service</span>
+<span class="pl-k">public</span> <span class="pl-k">class</span> <span class="pl-smi">EmpServiceImpl</span> {
+    <span class="pl-c1">@</span><span class="pl-c1">Autowired</span>
+    <span class="pl-k">private</span> <span class="pl-smi">EmpMapper</span> <span class="pl-s1">empMapper</span>;
 
-    public PageResult&lt;Emp&gt; page(Integer page, Integer pageSize) {
-        Integer start = (page - 1) * pageSize;      // 分页起始下标
-        List&lt;Emp&gt; rows = empMapper.page(start, pageSize);
+    <span class="pl-k">public</span> <span class="pl-smi">PageResult</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-en">page</span>(<span class="pl-smi">Integer</span> <span class="pl-s1">page</span>, <span class="pl-smi">Integer</span> <span class="pl-s1">pageSize</span>) {
+        <span class="pl-smi">Integer</span> <span class="pl-s1">start</span> = (<span class="pl-s1">page</span> - <span class="pl-c1">1</span>) * <span class="pl-s1">pageSize</span>;      <span class="pl-c">// 分页起始下标</span>
+        <span class="pl-smi">List</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-s1">rows</span> = <span class="pl-s1">empMapper</span>.<span class="pl-en">page</span>(<span class="pl-s1">start</span>, <span class="pl-s1">pageSize</span>);
 
-        PageResult&lt;Emp&gt; result = new PageResult&lt;&gt;();
-        result.setTotal(empMapper.count());
-        result.setRows(rows);
-        return result;
+        <span class="pl-smi">PageResult</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-s1">result</span> = <span class="pl-k">new</span> <span class="pl-smi">PageResult</span>&lt;&gt;();
+        <span class="pl-s1">result</span>.<span class="pl-en">setTotal</span>(<span class="pl-s1">empMapper</span>.<span class="pl-en">count</span>());
+        <span class="pl-s1">result</span>.<span class="pl-en">setRows</span>(<span class="pl-s1">rows</span>);
+        <span class="pl-k">return</span> <span class="pl-s1">result</span>;
     }
-}
-</code></pre>
+}</pre></div>
 <p><strong><code class="notranslate">EmpMapper</code>（数据层，MyBatis 注解 SQL）</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">@Mapper
-public interface EmpMapper {
-    @Select("select e.*, d.name as deptName from emp e left join dept d on e.dept_id = d.id")
-    public List&lt;Emp&gt; list();
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Mapper</span>
+<span class="pl-k">public</span> <span class="pl-k">interface</span> <span class="pl-smi">EmpMapper</span> {
+    <span class="pl-c1">@</span><span class="pl-c1">Select</span>(<span class="pl-s">"select e.*, d.name as deptName from emp e left join dept d on e.dept_id = d.id"</span>)
+    <span class="pl-k">public</span> <span class="pl-smi">List</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-en">list</span>();
 
-    @Select("select count(*) from emp e left join dept d on e.dept_id = d.id")
-    public Long count();
+    <span class="pl-c1">@</span><span class="pl-c1">Select</span>(<span class="pl-s">"select count(*) from emp e left join dept d on e.dept_id = d.id"</span>)
+    <span class="pl-k">public</span> <span class="pl-smi">Long</span> <span class="pl-en">count</span>();
 
-    @Select("select e.*, d.name as deptName from emp e left join dept d on e.dept_id = d.id "
-          + " order by e.update_time desc limit #{start}, #{size}")
-    public List&lt;Emp&gt; page(@Param("start") Integer start, @Param("size") Integer size);
-}
-</code></pre>
+    <span class="pl-c1">@</span><span class="pl-c1">Select</span>(<span class="pl-s">"select e.*, d.name as deptName from emp e left join dept d on e.dept_id = d.id "</span>
+          + <span class="pl-s">" order by e.update_time desc limit #{start}, #{size}"</span>)
+    <span class="pl-k">public</span> <span class="pl-smi">List</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-en">page</span>(<span class="pl-c1">@</span><span class="pl-c1">Param</span>(<span class="pl-s">"start"</span>) <span class="pl-smi">Integer</span> <span class="pl-s1">start</span>, <span class="pl-c1">@</span><span class="pl-c1">Param</span>(<span class="pl-s">"size"</span>) <span class="pl-smi">Integer</span> <span class="pl-s1">size</span>);
+}</pre></div>
 <p><strong><code class="notranslate">PageResult&lt;T&gt;</code>（分页统一返回）</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">@Data
-public class PageResult&lt;T&gt; {
-    private Long total;      // 总记录数
-    private List&lt;T&gt; rows;    // 当前页数据列表
-}
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Data</span>
+<span class="pl-k">public</span> <span class="pl-k">class</span> <span class="pl-smi">PageResult</span>&lt;<span class="pl-smi">T</span>&gt; {
+    <span class="pl-k">private</span> <span class="pl-smi">Long</span> <span class="pl-s1">total</span>;      <span class="pl-c">// 总记录数</span>
+    <span class="pl-k">private</span> <span class="pl-smi">List</span>&lt;<span class="pl-smi">T</span>&gt; <span class="pl-s1">rows</span>;    <span class="pl-c">// 当前页数据列表</span>
+}</pre></div>
 <h3>四、核心要点</h3>
 <ol>
 <li>
@@ -962,71 +940,66 @@ public class PageResult&lt;T&gt; {
 <p>PageHelper 的核心思路:<strong><code class="notranslate">startPage</code> 一行开启分页 + 一条普通 SQL + 自动统计总数</strong>,把 <code class="notranslate">LIMIT</code> 拼装和 <code class="notranslate">count(*)</code> 统计交给拦截器自动完成。</p>
 <h4>二、依赖与配置</h4>
 <h5>pom.xml 新增依赖</h5>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;dependency&gt;
-    &lt;groupId&gt;com.github.pagehelper&lt;/groupId&gt;
-    &lt;artifactId&gt;pagehelper-spring-boot-starter&lt;/artifactId&gt;
-    &lt;version&gt;1.4.6&lt;/version&gt;
-&lt;/dependency&gt;
-</code></pre>
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;<span class="pl-ent">dependency</span>&gt;
+    &lt;<span class="pl-ent">groupId</span>&gt;com.github.pagehelper&lt;/<span class="pl-ent">groupId</span>&gt;
+    &lt;<span class="pl-ent">artifactId</span>&gt;pagehelper-spring-boot-starter&lt;/<span class="pl-ent">artifactId</span>&gt;
+    &lt;<span class="pl-ent">version</span>&gt;1.4.6&lt;/<span class="pl-ent">version</span>&gt;
+&lt;/<span class="pl-ent">dependency</span>&gt;</pre></div>
 <blockquote>
 <p>当前项目 Spring Boot 2.6,配的是 <code class="notranslate">pagehelper-spring-boot-starter 1.4.6</code>。starter 会自动注册 <code class="notranslate">PageInterceptor</code>,无需手动配置拦截器。</p>
 </blockquote>
 <h5>application.yml</h5>
-<pre lang="yaml" class="notranslate"><code class="notranslate">mybatis:
-  type-aliases-package: com.cyy.tliaswebmanagement.pojo
-  configuration:
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
-    map-underscore-to-camel-case: true
-</code></pre>
+<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">mybatis</span>:
+  <span class="pl-ent">type-aliases-package</span>: <span class="pl-s">com.cyy.tliaswebmanagement.pojo</span>
+  <span class="pl-ent">configuration</span>:
+    <span class="pl-ent">log-impl</span>: <span class="pl-s">org.apache.ibatis.logging.stdout.StdOutImpl</span>
+    <span class="pl-ent">map-underscore-to-camel-case</span>: <span class="pl-c1">true</span></pre></div>
 <blockquote>
 <p>这里<strong>没有</strong>额外写 <code class="notranslate">pagehelper:</code> 配置块,用的是默认方言。MySQL 会话下 PageHelper 会自动识别方言并追加 <code class="notranslate">limit</code>。</p>
 </blockquote>
 <h4>三、代码改动对比</h4>
 <h5>3.1 PageResult 增加全参构造</h5>
-<pre lang="java" class="notranslate"><code class="notranslate">@Data
-public class PageResult&lt;T&gt; {
-    private Long total;        // 总记录数
-    private List&lt;T&gt; rows;      // 当前页数据列表
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Data</span>
+<span class="pl-k">public</span> <span class="pl-k">class</span> <span class="pl-smi">PageResult</span>&lt;<span class="pl-smi">T</span>&gt; {
+    <span class="pl-k">private</span> <span class="pl-smi">Long</span> <span class="pl-s1">total</span>;        <span class="pl-c">// 总记录数</span>
+    <span class="pl-k">private</span> <span class="pl-smi">List</span>&lt;<span class="pl-smi">T</span>&gt; <span class="pl-s1">rows</span>;      <span class="pl-c">// 当前页数据列表</span>
 
-    public PageResult(long total, List&lt;T&gt; rows) {
-        this.total = total;
-        this.rows = rows;
+    <span class="pl-k">public</span> <span class="pl-smi">PageResult</span>(<span class="pl-smi">long</span> <span class="pl-s1">total</span>, <span class="pl-smi">List</span>&lt;<span class="pl-smi">T</span>&gt; <span class="pl-s1">rows</span>) {
+        <span class="pl-smi">this</span>.<span class="pl-s1">total</span> = <span class="pl-s1">total</span>;
+        <span class="pl-smi">this</span>.<span class="pl-s1">rows</span> = <span class="pl-s1">rows</span>;
     }
-}
-</code></pre>
+}</pre></div>
 <blockquote>
 <p>版本更晚加上 <code class="notranslate">@AllArgsConstructor</code> / <code class="notranslate">@NoArgsConstructor</code> 也可以,原理一样。目前手写了全参构造供 <code class="notranslate">new PageResult&lt;&gt;(total, rows)</code> 使用。</p>
 </blockquote>
 <h5>3.2 EmpServiceImpl：手动分页 → PageHelper</h5>
 <p><strong>原始写法(已注释保留)</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">public PageResult&lt;Emp&gt; page(Integer page, Integer pageSize) {
-    Integer start = (page - 1) * pageSize;      // 自己算起始下标
-    List&lt;Emp&gt; rows = empMapper.page(start, pageSize);  // 传 LIMIT
-    PageResult&lt;Emp&gt; result = new PageResult&lt;&gt;();
-    result.setTotal(empMapper.count());          // 单独 count
-    result.setRows(rows);
-    return result;
-}
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-k">public</span> <span class="pl-smi">PageResult</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-en">page</span>(<span class="pl-smi">Integer</span> <span class="pl-s1">page</span>, <span class="pl-smi">Integer</span> <span class="pl-s1">pageSize</span>) {
+    <span class="pl-smi">Integer</span> <span class="pl-s1">start</span> = (<span class="pl-s1">page</span> - <span class="pl-c1">1</span>) * <span class="pl-s1">pageSize</span>;      <span class="pl-c">// 自己算起始下标</span>
+    <span class="pl-smi">List</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-s1">rows</span> = <span class="pl-s1">empMapper</span>.<span class="pl-en">page</span>(<span class="pl-s1">start</span>, <span class="pl-s1">pageSize</span>);  <span class="pl-c">// 传 LIMIT</span>
+    <span class="pl-smi">PageResult</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-s1">result</span> = <span class="pl-k">new</span> <span class="pl-smi">PageResult</span>&lt;&gt;();
+    <span class="pl-s1">result</span>.<span class="pl-en">setTotal</span>(<span class="pl-s1">empMapper</span>.<span class="pl-en">count</span>());          <span class="pl-c">// 单独 count</span>
+    <span class="pl-s1">result</span>.<span class="pl-en">setRows</span>(<span class="pl-s1">rows</span>);
+    <span class="pl-k">return</span> <span class="pl-s1">result</span>;
+}</pre></div>
 <p><strong>PageHelper 写法</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">@Service
-public class EmpServiceImpl {
-    @Autowired
-    private EmpMapper empMapper;
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Service</span>
+<span class="pl-k">public</span> <span class="pl-k">class</span> <span class="pl-smi">EmpServiceImpl</span> {
+    <span class="pl-c1">@</span><span class="pl-c1">Autowired</span>
+    <span class="pl-k">private</span> <span class="pl-smi">EmpMapper</span> <span class="pl-s1">empMapper</span>;
 
-    public PageResult&lt;Emp&gt; page(Integer page, Integer pageSize) {
-        // 1. 设置分页参数
-        PageHelper.startPage(page, pageSize);
+    <span class="pl-k">public</span> <span class="pl-smi">PageResult</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-en">page</span>(<span class="pl-smi">Integer</span> <span class="pl-s1">page</span>, <span class="pl-smi">Integer</span> <span class="pl-s1">pageSize</span>) {
+        <span class="pl-c">// 1. 设置分页参数</span>
+        <span class="pl-smi">PageHelper</span>.<span class="pl-en">startPage</span>(<span class="pl-s1">page</span>, <span class="pl-s1">pageSize</span>);
 
-        // 2. 执行查询(普通 SQL,不带 LIMIT)
-        List&lt;Emp&gt; list = empMapper.list();
-        Page&lt;Emp&gt; p = (Page&lt;Emp&gt;) list;          // list 实际就是 Page 对象
+        <span class="pl-c">// 2. 执行查询(普通 SQL,不带 LIMIT)</span>
+        <span class="pl-smi">List</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-s1">list</span> = <span class="pl-s1">empMapper</span>.<span class="pl-en">list</span>();
+        <span class="pl-smi">Page</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-s1">p</span> = (<span class="pl-smi">Page</span>&lt;<span class="pl-smi">Emp</span>&gt;) <span class="pl-s1">list</span>;          <span class="pl-c">// list 实际就是 Page 对象</span>
 
-        // 3. 解析并封装返回
-        return new PageResult&lt;&gt;(p.getTotal(), p.getResult());
+        <span class="pl-c">// 3. 解析并封装返回</span>
+        <span class="pl-k">return</span> <span class="pl-k">new</span> <span class="pl-smi">PageResult</span>&lt;&gt;(<span class="pl-s1">p</span>.<span class="pl-en">getTotal</span>(), <span class="pl-s1">p</span>.<span class="pl-en">getResult</span>());
     }
-}
-</code></pre>
+}</pre></div>
 <p><strong>要点</strong></p>
 <ul>
 <li><code class="notranslate">PageHelper.startPage(page, pageSize)</code> 只作用于<strong>紧跟其后的第一条查询</strong>。</li>
@@ -1034,40 +1007,37 @@ public class EmpServiceImpl {
 <li><code class="notranslate">p.getTotal()</code> 是插件自动统计的总条数,<code class="notranslate">p.getResult()</code> 是当前页数据。</li>
 </ul>
 <h5>3.3 EmpMapper：删掉 count 和 LIMIT</h5>
-<pre lang="java" class="notranslate"><code class="notranslate">@Mapper
-public interface EmpMapper {
-    // 普通查询,不再写 LIMIT;总数由 PageHelper 自动统计
-    @Select("select e.*, d.name as deptName from emp e left join dept d on e.dept_id = d.id order by update_time desc")
-    public List&lt;Emp&gt; list();
-}
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Mapper</span>
+<span class="pl-k">public</span> <span class="pl-k">interface</span> <span class="pl-smi">EmpMapper</span> {
+    <span class="pl-c">// 普通查询,不再写 LIMIT;总数由 PageHelper 自动统计</span>
+    <span class="pl-c1">@</span><span class="pl-c1">Select</span>(<span class="pl-s">"select e.*, d.name as deptName from emp e left join dept d on e.dept_id = d.id order by update_time desc"</span>)
+    <span class="pl-k">public</span> <span class="pl-smi">List</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-en">list</span>();
+}</pre></div>
 <p><strong>原始写法(已注释保留)</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">// 总记录数
-@Select("select count(*) from emp e left join dept d on e.dept_id = d.id")
-public Long count();
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c">// 总记录数</span>
+<span class="pl-c1">@</span><span class="pl-c1">Select</span>(<span class="pl-s">"select count(*) from emp e left join dept d on e.dept_id = d.id"</span>)
+<span class="pl-k">public</span> <span class="pl-smi">Long</span> <span class="pl-en">count</span>();
 
-// 分页查询
-@Select("select e.*, d.name as deptName from emp e left join dept d on e.dept_id = d.id  order by e.update_time desc limit #{start}, #{size}")
-public List&lt;Emp&gt; page(@Param("start") Integer start, @Param("size") Integer size);
-</code></pre>
+<span class="pl-c">// 分页查询</span>
+<span class="pl-c1">@</span><span class="pl-c1">Select</span>(<span class="pl-s">"select e.*, d.name as deptName from emp e left join dept d on e.dept_id = d.id  order by e.update_time desc limit #{start}, #{size}"</span>)
+<span class="pl-k">public</span> <span class="pl-smi">List</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-en">page</span>(<span class="pl-c1">@</span><span class="pl-c1">Param</span>(<span class="pl-s">"start"</span>) <span class="pl-smi">Integer</span> <span class="pl-s1">start</span>, <span class="pl-c1">@</span><span class="pl-c1">Param</span>(<span class="pl-s">"size"</span>) <span class="pl-smi">Integer</span> <span class="pl-s1">size</span>);</pre></div>
 <blockquote>
 <p>注意:<code class="notranslate">EmpMapper</code> 里还保留着一个<strong>未删除的 <code class="notranslate">page(@Param("start")...</code> 带 LIMIT 的方法</strong>,和 <code class="notranslate">list()</code> 同时存在。如果后续不再用旧方法,建议删掉,否则两个方法语义重复、维护时容易混淆。</p>
 </blockquote>
 <h5>3.4 EmpController：分页参数加默认值</h5>
-<pre lang="java" class="notranslate"><code class="notranslate">@Slf4j
-@RequestMapping("/emps")
-@RestController
-public class EmpController {
-    @Autowired
-    private EmpServiceImpl empServiceImpl;
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Slf4j</span>
+<span class="pl-c1">@</span><span class="pl-c1">RequestMapping</span>(<span class="pl-s">"/emps"</span>)
+<span class="pl-c1">@</span><span class="pl-c1">RestController</span>
+<span class="pl-k">public</span> <span class="pl-k">class</span> <span class="pl-smi">EmpController</span> {
+    <span class="pl-c1">@</span><span class="pl-c1">Autowired</span>
+    <span class="pl-k">private</span> <span class="pl-smi">EmpServiceImpl</span> <span class="pl-s1">empServiceImpl</span>;
 
-    @GetMapping
-    public Result page(@RequestParam(defaultValue = "1") Integer page, @RequestParam(defaultValue = "10") Integer pageSize){
-        log.info("分页查询： {},{}",page,pageSize);
-        return Result.success(empServiceImpl.page(page, pageSize));
+    <span class="pl-c1">@</span><span class="pl-c1">GetMapping</span>
+    <span class="pl-k">public</span> <span class="pl-smi">Result</span> <span class="pl-en">page</span>(<span class="pl-c1">@</span><span class="pl-c1">RequestParam</span>(<span class="pl-s1">defaultValue</span> = <span class="pl-s">"1"</span>) <span class="pl-smi">Integer</span> <span class="pl-s1">page</span>, <span class="pl-c1">@</span><span class="pl-c1">RequestParam</span>(<span class="pl-s1">defaultValue</span> = <span class="pl-s">"10"</span>) <span class="pl-smi">Integer</span> <span class="pl-s1">pageSize</span>){
+        <span class="pl-s1">log</span>.<span class="pl-en">info</span>(<span class="pl-s">"分页查询： {},{}"</span>,<span class="pl-s1">page</span>,<span class="pl-s1">pageSize</span>);
+        <span class="pl-k">return</span> <span class="pl-smi">Result</span>.<span class="pl-en">success</span>(<span class="pl-s1">empServiceImpl</span>.<span class="pl-en">page</span>(<span class="pl-s1">page</span>, <span class="pl-s1">pageSize</span>));
     }
-}
-</code></pre>
+}</pre></div>
 <blockquote>
 <p><code class="notranslate">defaultValue = "1"</code> / <code class="notranslate">"10"</code> 让前端不传参数也能正常分页,避免 <code class="notranslate">page</code> 或 <code class="notranslate">pageSize</code> 为 <code class="notranslate">null</code> 导致 <code class="notranslate">startPage</code> 报错。</p>
 </blockquote>
@@ -1137,28 +1107,27 @@ public class EmpController {
 </table></markdown-accessiblity-table>
 <h3>三、代码实现</h3>
 <h4>3.1 Controller —— 接收参数 + 默认值 + Result 包装</h4>
-<pre lang="java" class="notranslate"><code class="notranslate">@Slf4j
-@RequestMapping("/emps")
-@RestController
-public class EmpController {
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Slf4j</span>
+<span class="pl-c1">@</span><span class="pl-c1">RequestMapping</span>(<span class="pl-s">"/emps"</span>)
+<span class="pl-c1">@</span><span class="pl-c1">RestController</span>
+<span class="pl-k">public</span> <span class="pl-k">class</span> <span class="pl-smi">EmpController</span> {
 
-    @Autowired
-    private EmpServiceImpl empServiceImpl;
+    <span class="pl-c1">@</span><span class="pl-c1">Autowired</span>
+    <span class="pl-k">private</span> <span class="pl-smi">EmpServiceImpl</span> <span class="pl-s1">empServiceImpl</span>;
 
-    @GetMapping
-    public Result page(
-            @RequestParam(defaultValue = "1") Integer page,
-            @RequestParam(defaultValue = "10") Integer pageSize,
-            @RequestParam(required = false) String name,
-            @RequestParam(required = false) Integer gender,
-            @DateTimeFormat(pattern = "yyyy-MM-dd") @RequestParam(required = false) LocalDate begin,
-            @DateTimeFormat(pattern = "yyyy-MM-dd") @RequestParam(required = false) LocalDate end) {
+    <span class="pl-c1">@</span><span class="pl-c1">GetMapping</span>
+    <span class="pl-k">public</span> <span class="pl-smi">Result</span> <span class="pl-en">page</span>(
+            <span class="pl-c1">@</span><span class="pl-c1">RequestParam</span>(<span class="pl-s1">defaultValue</span> = <span class="pl-s">"1"</span>) <span class="pl-smi">Integer</span> <span class="pl-s1">page</span>,
+            <span class="pl-c1">@</span><span class="pl-c1">RequestParam</span>(<span class="pl-s1">defaultValue</span> = <span class="pl-s">"10"</span>) <span class="pl-smi">Integer</span> <span class="pl-s1">pageSize</span>,
+            <span class="pl-c1">@</span><span class="pl-c1">RequestParam</span>(<span class="pl-s1">required</span> = <span class="pl-c1">false</span>) <span class="pl-smi">String</span> <span class="pl-s1">name</span>,
+            <span class="pl-c1">@</span><span class="pl-c1">RequestParam</span>(<span class="pl-s1">required</span> = <span class="pl-c1">false</span>) <span class="pl-smi">Integer</span> <span class="pl-s1">gender</span>,
+            <span class="pl-c1">@</span><span class="pl-c1">DateTimeFormat</span>(<span class="pl-s1">pattern</span> = <span class="pl-s">"yyyy-MM-dd"</span>) <span class="pl-c1">@</span><span class="pl-c1">RequestParam</span>(<span class="pl-s1">required</span> = <span class="pl-c1">false</span>) <span class="pl-smi">LocalDate</span> <span class="pl-s1">begin</span>,
+            <span class="pl-c1">@</span><span class="pl-c1">DateTimeFormat</span>(<span class="pl-s1">pattern</span> = <span class="pl-s">"yyyy-MM-dd"</span>) <span class="pl-c1">@</span><span class="pl-c1">RequestParam</span>(<span class="pl-s1">required</span> = <span class="pl-c1">false</span>) <span class="pl-smi">LocalDate</span> <span class="pl-s1">end</span>) {
 
-        log.info("分页查询： {},{},{},{},{},{}", page, pageSize, name, gender, begin, end);
-        return Result.success(empServiceImpl.page(page, pageSize, name, gender, begin, end));
+        <span class="pl-s1">log</span>.<span class="pl-en">info</span>(<span class="pl-s">"分页查询： {},{},{},{},{},{}"</span>, <span class="pl-s1">page</span>, <span class="pl-s1">pageSize</span>, <span class="pl-s1">name</span>, <span class="pl-s1">gender</span>, <span class="pl-s1">begin</span>, <span class="pl-s1">end</span>);
+        <span class="pl-k">return</span> <span class="pl-smi">Result</span>.<span class="pl-en">success</span>(<span class="pl-s1">empServiceImpl</span>.<span class="pl-en">page</span>(<span class="pl-s1">page</span>, <span class="pl-s1">pageSize</span>, <span class="pl-s1">name</span>, <span class="pl-s1">gender</span>, <span class="pl-s1">begin</span>, <span class="pl-s1">end</span>));
     }
-}
-</code></pre>
+}</pre></div>
 <p><strong>要点</strong></p>
 <ul>
 <li><code class="notranslate">@RequestParam(defaultValue = "1")</code>：页码缺省为 1（<code class="notranslate">defaultValue</code> 隐含 <code class="notranslate">required = false</code>）。</li>
@@ -1168,26 +1137,25 @@ public class EmpController {
 <li><code class="notranslate">Result.success(...)</code>：外层包 <code class="notranslate">Result</code>，前端按 <code class="notranslate">code</code> + <code class="notranslate">data.total/rows</code> 解包。</li>
 </ul>
 <h4>3.2 Service —— PageHelper 分页 + 封装 PageResult</h4>
-<pre lang="java" class="notranslate"><code class="notranslate">@Service
-public class EmpServiceImpl {
-    @Autowired
-    private EmpMapper empMapper;
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Service</span>
+<span class="pl-k">public</span> <span class="pl-k">class</span> <span class="pl-smi">EmpServiceImpl</span> {
+    <span class="pl-c1">@</span><span class="pl-c1">Autowired</span>
+    <span class="pl-k">private</span> <span class="pl-smi">EmpMapper</span> <span class="pl-s1">empMapper</span>;
 
-    public PageResult&lt;Emp&gt; page(Integer page, Integer pageSize, String name, Integer gender,
-                               LocalDate begin, LocalDate end) {
+    <span class="pl-k">public</span> <span class="pl-smi">PageResult</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-en">page</span>(<span class="pl-smi">Integer</span> <span class="pl-s1">page</span>, <span class="pl-smi">Integer</span> <span class="pl-s1">pageSize</span>, <span class="pl-smi">String</span> <span class="pl-s1">name</span>, <span class="pl-smi">Integer</span> <span class="pl-s1">gender</span>,
+                               <span class="pl-smi">LocalDate</span> <span class="pl-s1">begin</span>, <span class="pl-smi">LocalDate</span> <span class="pl-s1">end</span>) {
 
-        // 1. 设置分页参数
-        PageHelper.startPage(page, pageSize);
+        <span class="pl-c">// 1. 设置分页参数</span>
+        <span class="pl-smi">PageHelper</span>.<span class="pl-en">startPage</span>(<span class="pl-s1">page</span>, <span class="pl-s1">pageSize</span>);
 
-        // 2. 执行查询（SQL 在 XML 里，不带 LIMIT）
-        List&lt;Emp&gt; list = empMapper.list(name, gender, begin, end);
-        Page&lt;Emp&gt; p = (Page&lt;Emp&gt;) list;          // list 运行时是 Page 对象
+        <span class="pl-c">// 2. 执行查询（SQL 在 XML 里，不带 LIMIT）</span>
+        <span class="pl-smi">List</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-s1">list</span> = <span class="pl-s1">empMapper</span>.<span class="pl-en">list</span>(<span class="pl-s1">name</span>, <span class="pl-s1">gender</span>, <span class="pl-s1">begin</span>, <span class="pl-s1">end</span>);
+        <span class="pl-smi">Page</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-s1">p</span> = (<span class="pl-smi">Page</span>&lt;<span class="pl-smi">Emp</span>&gt;) <span class="pl-s1">list</span>;          <span class="pl-c">// list 运行时是 Page 对象</span>
 
-        // 3. 解析并封装返回
-        return new PageResult&lt;&gt;(p.getTotal(), p.getResult());
+        <span class="pl-c">// 3. 解析并封装返回</span>
+        <span class="pl-k">return</span> <span class="pl-k">new</span> <span class="pl-smi">PageResult</span>&lt;&gt;(<span class="pl-s1">p</span>.<span class="pl-en">getTotal</span>(), <span class="pl-s1">p</span>.<span class="pl-en">getResult</span>());
     }
-}
-</code></pre>
+}</pre></div>
 <p><strong>要点</strong></p>
 <ul>
 <li><code class="notranslate">PageHelper.startPage(page, pageSize)</code> 只作用于紧随其后的第一条查询，中间不能插别的 MyBatis 查询。</li>
@@ -1195,26 +1163,25 @@ public class EmpServiceImpl {
 <li><code class="notranslate">total</code> 由 PageHelper 自动统计，无需手写 count。</li>
 </ul>
 <h4>3.3 Mapper 接口 —— <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/PARAM/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/PARAM">@PARAM</a> 命名参数</h4>
-<pre lang="java" class="notranslate"><code class="notranslate">@Mapper
-public interface EmpMapper {
-    List&lt;Emp&gt; list(@Param("name") String name, @Param("gender") Integer gender,
-                   @Param("begin") LocalDate begin,
-                   @Param("end") LocalDate end);
-}
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Mapper</span>
+<span class="pl-k">public</span> <span class="pl-k">interface</span> <span class="pl-smi">EmpMapper</span> {
+    <span class="pl-smi">List</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-en">list</span>(<span class="pl-c1">@</span><span class="pl-c1">Param</span>(<span class="pl-s">"name"</span>) <span class="pl-smi">String</span> <span class="pl-s1">name</span>, <span class="pl-c1">@</span><span class="pl-c1">Param</span>(<span class="pl-s">"gender"</span>) <span class="pl-smi">Integer</span> <span class="pl-s1">gender</span>,
+                   <span class="pl-c1">@</span><span class="pl-c1">Param</span>(<span class="pl-s">"begin"</span>) <span class="pl-smi">LocalDate</span> <span class="pl-s1">begin</span>,
+                   <span class="pl-c1">@</span><span class="pl-c1">Param</span>(<span class="pl-s">"end"</span>) <span class="pl-smi">LocalDate</span> <span class="pl-s1">end</span>);
+}</pre></div>
 <p><strong>要点</strong></p>
 <ul>
 <li>多个参数必须用 <code class="notranslate">@Param("...")</code> 命名，XML 里才能用 <code class="notranslate">#{name}</code>、<code class="notranslate">#{gender}</code>、<code class="notranslate">#{begin}</code>、<code class="notranslate">#{end}</code> 引用。</li>
 <li><code class="notranslate">@DateTimeFormat</code> <strong>不要</strong>放在 Mapper 的 <code class="notranslate">@Param</code> 上，它只对 Spring MVC 的 Controller 入参起作用。</li>
 </ul>
 <h4>3.4 Mapper XML —— namespace + id 绑定</h4>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;?<span class="pl-ent">xml</span><span class="pl-e"> version</span>=<span class="pl-s"><span class="pl-pds">"</span>1.0<span class="pl-pds">"</span></span><span class="pl-e"> encoding</span>=<span class="pl-s"><span class="pl-pds">"</span>UTF-8<span class="pl-pds">"</span></span> ?&gt;
+&lt;!<span class="pl-ent">DOCTYPE</span> <span class="pl-e">mapper</span>
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd"&gt;
-&lt;mapper namespace="com.cyy.tliaswebmanagement.mapper.EmpMapper"&gt;
+&lt;<span class="pl-ent">mapper</span> <span class="pl-e">namespace</span>=<span class="pl-s"><span class="pl-pds">"</span>com.cyy.tliaswebmanagement.mapper.EmpMapper<span class="pl-pds">"</span></span>&gt;
 
-    &lt;select id="list" resultType="com.cyy.tliaswebmanagement.pojo.Emp"&gt;
+    &lt;<span class="pl-ent">select</span> <span class="pl-e">id</span>=<span class="pl-s"><span class="pl-pds">"</span>list<span class="pl-pds">"</span></span> <span class="pl-e">resultType</span>=<span class="pl-s"><span class="pl-pds">"</span>com.cyy.tliaswebmanagement.pojo.Emp<span class="pl-pds">"</span></span>&gt;
         select e.*, d.name deptName
         from emp e
         left join dept d on e.dept_id = d.id
@@ -1223,10 +1190,9 @@ public interface EmpMapper {
         and e.gender = #{gender}
         and e.entry_date between #{begin} and #{end}
         order by e.update_time desc
-    &lt;/select&gt;
+    &lt;/<span class="pl-ent">select</span>&gt;
 
-&lt;/mapper&gt;
-</code></pre>
+&lt;/<span class="pl-ent">mapper</span>&gt;</pre></div>
 <p><strong>要点</strong></p>
 <ul>
 <li><code class="notranslate">namespace</code> 必须是接口的全限定名：<code class="notranslate">com.cyy.tliaswebmanagement.mapper.EmpMapper</code>。</li>
@@ -1235,13 +1201,12 @@ public interface EmpMapper {
 <li><code class="notranslate">like concat('%', #{name}, '%')</code>：实现模糊查询，<code class="notranslate">#{name}</code> 会作为独立参数占位符，<strong>不能</strong>写成 <code class="notranslate">'%#{name}%'</code>（会生成错误的 <code class="notranslate">'%?%'</code> 并导致占位符数量对不上）。</li>
 </ul>
 <h3>四、application.yml 配置</h3>
-<pre lang="yaml" class="notranslate"><code class="notranslate">mybatis:
-  mapper-locations: classpath:com/cyy/tliaswebmanagement/mapper/*.xml
-  type-aliases-package: com.cyy.tliaswebmanagement.pojo
-  configuration:
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
-    map-underscore-to-camel-case: true
-</code></pre>
+<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">mybatis</span>:
+  <span class="pl-ent">mapper-locations</span>: <span class="pl-s">classpath:com/cyy/tliaswebmanagement/mapper/*.xml</span>
+  <span class="pl-ent">type-aliases-package</span>: <span class="pl-s">com.cyy.tliaswebmanagement.pojo</span>
+  <span class="pl-ent">configuration</span>:
+    <span class="pl-ent">log-impl</span>: <span class="pl-s">org.apache.ibatis.logging.stdout.StdOutImpl</span>
+    <span class="pl-ent">map-underscore-to-camel-case</span>: <span class="pl-c1">true</span></pre></div>
 <p><strong>要点</strong></p>
 <ul>
 <li><code class="notranslate">mapper-locations</code> 指向 XML 所在目录，MyBatis 才能扫描到映射文件。</li>
@@ -1259,27 +1224,26 @@ public interface EmpMapper {
 <h3>六、当前代码的一个待优化点</h3>
 <p>现在 XML 里三个条件是<strong>固定条件</strong>（<code class="notranslate">where name like ... and gender = ... and between ...</code>）。若前端不传条件（<code class="notranslate">name=null</code>、<code class="notranslate">gender=null</code>、<code class="notranslate">begin/end=null</code>），SQL 会变成 <code class="notranslate">name = null</code> 之类，<strong>查不到任何数据</strong>，页面显示"暂无数据"。</p>
 <p>要支持"无条件下查出全部"，应改成 <strong>MyBatis 动态 SQL</strong>（<code class="notranslate">&lt;where&gt; + &lt;if&gt;</code>），条件有值才拼：</p>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;select id="list" resultType="com.cyy.tliaswebmanagement.pojo.Emp"&gt;
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;<span class="pl-ent">select</span> <span class="pl-e">id</span>=<span class="pl-s"><span class="pl-pds">"</span>list<span class="pl-pds">"</span></span> <span class="pl-e">resultType</span>=<span class="pl-s"><span class="pl-pds">"</span>com.cyy.tliaswebmanagement.pojo.Emp<span class="pl-pds">"</span></span>&gt;
     select e.*, d.name deptName
     from emp e
     left join dept d on e.dept_id = d.id
-    &lt;where&gt;
-        &lt;if test="name != null and name != ''"&gt;
+    &lt;<span class="pl-ent">where</span>&gt;
+        &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>name != null and name != ''<span class="pl-pds">"</span></span>&gt;
             and e.name like concat('%', #{name}, '%')
-        &lt;/if&gt;
-        &lt;if test="gender != null"&gt;
+        &lt;/<span class="pl-ent">if</span>&gt;
+        &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>gender != null<span class="pl-pds">"</span></span>&gt;
             and e.gender = #{gender}
-        &lt;/if&gt;
-        &lt;if test="begin != null"&gt;
-            and e.entry_date &amp;gt;= #{begin}
-        &lt;/if&gt;
-        &lt;if test="end != null"&gt;
-            and e.entry_date &amp;lt;= #{end}
-        &lt;/if&gt;
-    &lt;/where&gt;
+        &lt;/<span class="pl-ent">if</span>&gt;
+        &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>begin != null<span class="pl-pds">"</span></span>&gt;
+            and e.entry_date <span class="pl-c1">&amp;gt;</span>= #{begin}
+        &lt;/<span class="pl-ent">if</span>&gt;
+        &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>end != null<span class="pl-pds">"</span></span>&gt;
+            and e.entry_date <span class="pl-c1">&amp;lt;</span>= #{end}
+        &lt;/<span class="pl-ent">if</span>&gt;
+    &lt;/<span class="pl-ent">where</span>&gt;
     order by e.update_time desc
-&lt;/select&gt;
-</code></pre>
+&lt;/<span class="pl-ent">select</span>&gt;</pre></div>
 <blockquote>
 <p><code class="notranslate">&lt;where&gt;</code> 会自动去掉第一个多余的 <code class="notranslate">and</code>；若所有 <code class="notranslate">&lt;if&gt;</code> 都不成立，则<strong>不生成</strong> <code class="notranslate">where</code> 子句，从而查出全部数据。</p>
 </blockquote>
@@ -1292,68 +1256,63 @@ public interface EmpMapper {
 </ul>
 <h3>请求参数接收优化</h3>
 <p><strong>EmpQueryParam数据类</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">@Data
-public class EmpQueryParam {
-    Integer page;
-    Integer pageSize;
-    String name;
-    Integer gender;
-    @DateTimeFormat(pattern = "yyyy-MM-dd")
-    LocalDate begin;
-    @DateTimeFormat(pattern = "yyyy-MM-dd")
-    LocalDate end;
-}
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Data</span>
+<span class="pl-k">public</span> <span class="pl-k">class</span> <span class="pl-smi">EmpQueryParam</span> {
+    <span class="pl-smi">Integer</span> <span class="pl-s1">page</span>;
+    <span class="pl-smi">Integer</span> <span class="pl-s1">pageSize</span>;
+    <span class="pl-smi">String</span> <span class="pl-s1">name</span>;
+    <span class="pl-smi">Integer</span> <span class="pl-s1">gender</span>;
+    <span class="pl-c1">@</span><span class="pl-c1">DateTimeFormat</span>(<span class="pl-s1">pattern</span> = <span class="pl-s">"yyyy-MM-dd"</span>)
+    <span class="pl-smi">LocalDate</span> <span class="pl-s1">begin</span>;
+    <span class="pl-c1">@</span><span class="pl-c1">DateTimeFormat</span>(<span class="pl-s1">pattern</span> = <span class="pl-s">"yyyy-MM-dd"</span>)
+    <span class="pl-smi">LocalDate</span> <span class="pl-s1">end</span>;
+}</pre></div>
 <p><strong>Controller层</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">@GetMapping
-    public Result page(EmpQueryParam param) {
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">GetMapping</span>
+    <span class="pl-k">public</span> <span class="pl-smi">Result</span> <span class="pl-en">page</span>(<span class="pl-smi">EmpQueryParam</span> <span class="pl-s1">param</span>) {
 
-        log.info("分页查询： {},{},{},{},{},{}", param.getPage(), param.getPageSize(), param.getName(), param.getGender(), param.getBegin(), param.getEnd());
-        return Result.success(empServiceImpl.page(param));
-    }
-</code></pre>
+        <span class="pl-s1">log</span>.<span class="pl-en">info</span>(<span class="pl-s">"分页查询： {},{},{},{},{},{}"</span>, <span class="pl-s1">param</span>.<span class="pl-en">getPage</span>(), <span class="pl-s1">param</span>.<span class="pl-en">getPageSize</span>(), <span class="pl-s1">param</span>.<span class="pl-en">getName</span>(), <span class="pl-s1">param</span>.<span class="pl-en">getGender</span>(), <span class="pl-s1">param</span>.<span class="pl-en">getBegin</span>(), <span class="pl-s1">param</span>.<span class="pl-en">getEnd</span>());
+        <span class="pl-k">return</span> <span class="pl-smi">Result</span>.<span class="pl-en">success</span>(<span class="pl-s1">empServiceImpl</span>.<span class="pl-en">page</span>(<span class="pl-s1">param</span>));
+    }</pre></div>
 <p><strong>Service层</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">public PageResult&lt;Emp&gt; page(EmpQueryParam param) {
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-k">public</span> <span class="pl-smi">PageResult</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-en">page</span>(<span class="pl-smi">EmpQueryParam</span> <span class="pl-s1">param</span>) {
 
-        Integer page = param.getPage();
-        Integer pageSize = param.getPageSize();
+        <span class="pl-smi">Integer</span> <span class="pl-s1">page</span> = <span class="pl-s1">param</span>.<span class="pl-en">getPage</span>();
+        <span class="pl-smi">Integer</span> <span class="pl-s1">pageSize</span> = <span class="pl-s1">param</span>.<span class="pl-en">getPageSize</span>();
 
-        // 设置分页参数
-        PageHelper.startPage(page, pageSize);
+        <span class="pl-c">// 设置分页参数</span>
+        <span class="pl-smi">PageHelper</span>.<span class="pl-en">startPage</span>(<span class="pl-s1">page</span>, <span class="pl-s1">pageSize</span>);
 
-        // 执行查询
-        List&lt;Emp&gt; list = empMapper.list(param);
-        Page&lt;Emp&gt; p = (Page&lt;Emp&gt;) list;
-        // 解析查询结果并封装
-        return  new PageResult&lt;&gt;(p.getTotal(),p.getResult());
+        <span class="pl-c">// 执行查询</span>
+        <span class="pl-smi">List</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-s1">list</span> = <span class="pl-s1">empMapper</span>.<span class="pl-en">list</span>(<span class="pl-s1">param</span>);
+        <span class="pl-smi">Page</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-s1">p</span> = (<span class="pl-smi">Page</span>&lt;<span class="pl-smi">Emp</span>&gt;) <span class="pl-s1">list</span>;
+        <span class="pl-c">// 解析查询结果并封装</span>
+        <span class="pl-k">return</span>  <span class="pl-k">new</span> <span class="pl-smi">PageResult</span>&lt;&gt;(<span class="pl-s1">p</span>.<span class="pl-en">getTotal</span>(),<span class="pl-s1">p</span>.<span class="pl-en">getResult</span>());
 
-    }
-</code></pre>
+    }</pre></div>
 <p><strong>Mapper层</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">public List&lt;Emp&gt; list(EmpQueryParam param);
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-k">public</span> <span class="pl-smi">List</span>&lt;<span class="pl-smi">Emp</span>&gt; <span class="pl-en">list</span>(<span class="pl-smi">EmpQueryParam</span> <span class="pl-s1">param</span>);</pre></div>
 <h3>程序优化-动态sql</h3>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;select id="list" resultType="com.cyy.tliaswebmanagement.pojo.Emp"&gt;
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;<span class="pl-ent">select</span> <span class="pl-e">id</span>=<span class="pl-s"><span class="pl-pds">"</span>list<span class="pl-pds">"</span></span> <span class="pl-e">resultType</span>=<span class="pl-s"><span class="pl-pds">"</span>com.cyy.tliaswebmanagement.pojo.Emp<span class="pl-pds">"</span></span>&gt;
     select e.*, d.name deptName
     from emp e
     left join dept d on e.dept_id = d.id
-    &lt;where&gt;
-        &lt;if test="name != null and name != ''"&gt;
+    &lt;<span class="pl-ent">where</span>&gt;
+        &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>name != null and name != ''<span class="pl-pds">"</span></span>&gt;
             and e.name like concat('%', #{name}, '%')
-        &lt;/if&gt;
-        &lt;if test="gender != null"&gt;
+        &lt;/<span class="pl-ent">if</span>&gt;
+        &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>gender != null<span class="pl-pds">"</span></span>&gt;
             and e.gender = #{gender}
-        &lt;/if&gt;
-        &lt;if test="begin != null"&gt;
-            and e.entry_date &amp;gt;= #{begin}
-        &lt;/if&gt;
-        &lt;if test="end != null"&gt;
-            and e.entry_date &amp;lt;= #{end}
-        &lt;/if&gt;
-    &lt;/where&gt;
+        &lt;/<span class="pl-ent">if</span>&gt;
+        &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>begin != null<span class="pl-pds">"</span></span>&gt;
+            and e.entry_date <span class="pl-c1">&amp;gt;</span>= #{begin}
+        &lt;/<span class="pl-ent">if</span>&gt;
+        &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>end != null<span class="pl-pds">"</span></span>&gt;
+            and e.entry_date <span class="pl-c1">&amp;lt;</span>= #{end}
+        &lt;/<span class="pl-ent">if</span>&gt;
+    &lt;/<span class="pl-ent">where</span>&gt;
     order by e.update_time desc
-&lt;/select&gt;
-</code></pre>
+&lt;/<span class="pl-ent">select</span>&gt;</pre></div>
 <ul>
 <li><strong>标签</strong>：条件判断，如果条件成立，则拼接对应的sql片段</li>
 <li><strong>&lt;where标签&gt;</strong>：根据查询条件生成where关键字，并自动去除条件前多余的and或or</li>
@@ -1381,14 +1340,13 @@ Mapper（注解 + XML）
 MySQL emp / emp_expr
 </code></pre>
 <h4>三、Controller 层</h4>
-<pre lang="java" class="notranslate"><code class="notranslate">// 添加员工
-@PostMapping
-public Result save(@RequestBody Emp emp) {
-    log.info("添加员工：{}", emp);
-    empServiceImpl.save(emp);
-    return Result.success();
-}
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c">// 添加员工</span>
+<span class="pl-c1">@</span><span class="pl-c1">PostMapping</span>
+<span class="pl-k">public</span> <span class="pl-smi">Result</span> <span class="pl-en">save</span>(<span class="pl-c1">@</span><span class="pl-c1">RequestBody</span> <span class="pl-smi">Emp</span> <span class="pl-s1">emp</span>) {
+    <span class="pl-s1">log</span>.<span class="pl-en">info</span>(<span class="pl-s">"添加员工：{}"</span>, <span class="pl-s1">emp</span>);
+    <span class="pl-s1">empServiceImpl</span>.<span class="pl-en">save</span>(<span class="pl-s1">emp</span>);
+    <span class="pl-k">return</span> <span class="pl-smi">Result</span>.<span class="pl-en">success</span>();
+}</pre></div>
 <p><strong>要点</strong></p>
 <ul>
 <li><code class="notranslate">@PostMapping</code>：接收新增请求。</li>
@@ -1396,32 +1354,31 @@ public Result save(@RequestBody Emp emp) {
 <li><code class="notranslate">Emp</code> 中的 <code class="notranslate">exprList</code> 会一起被反序列化，无需分别接收工作经历。</li>
 </ul>
 <h4>四、Service 层</h4>
-<pre lang="java" class="notranslate"><code class="notranslate">@Service
-public class EmpServiceImpl {
-    @Autowired
-    private EmpMapper empMapper;
-    @Autowired
-    private EmpExprMapper empExprMapper;
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Service</span>
+<span class="pl-k">public</span> <span class="pl-k">class</span> <span class="pl-smi">EmpServiceImpl</span> {
+    <span class="pl-c1">@</span><span class="pl-c1">Autowired</span>
+    <span class="pl-k">private</span> <span class="pl-smi">EmpMapper</span> <span class="pl-s1">empMapper</span>;
+    <span class="pl-c1">@</span><span class="pl-c1">Autowired</span>
+    <span class="pl-k">private</span> <span class="pl-smi">EmpExprMapper</span> <span class="pl-s1">empExprMapper</span>;
 
-    public void save(Emp emp) {
-        emp.setCreateTime(LocalDateTime.now());
-        emp.setUpdateTime(LocalDateTime.now());
+    <span class="pl-k">public</span> <span class="pl-smi">void</span> <span class="pl-en">save</span>(<span class="pl-smi">Emp</span> <span class="pl-s1">emp</span>) {
+        <span class="pl-s1">emp</span>.<span class="pl-en">setCreateTime</span>(<span class="pl-smi">LocalDateTime</span>.<span class="pl-en">now</span>());
+        <span class="pl-s1">emp</span>.<span class="pl-en">setUpdateTime</span>(<span class="pl-smi">LocalDateTime</span>.<span class="pl-en">now</span>());
 
-        // 1. 插入员工基本信息，插入后主键回填到 emp.getId()
-        empMapper.insert(emp);
+        <span class="pl-c">// 1. 插入员工基本信息，插入后主键回填到 emp.getId()</span>
+        <span class="pl-s1">empMapper</span>.<span class="pl-en">insert</span>(<span class="pl-s1">emp</span>);
 
-        // 2. 保存员工工作经历
-        List&lt;EmpExpr&gt; list = emp.getExprList();
-        if (!list.isEmpty()) {
-            // 工作经历需要关联员工主键
-            for (EmpExpr empExpr : list) {
-                empExpr.setEmpId(emp.getId());
+        <span class="pl-c">// 2. 保存员工工作经历</span>
+        <span class="pl-smi">List</span>&lt;<span class="pl-smi">EmpExpr</span>&gt; <span class="pl-s1">list</span> = <span class="pl-s1">emp</span>.<span class="pl-en">getExprList</span>();
+        <span class="pl-k">if</span> (!<span class="pl-s1">list</span>.<span class="pl-en">isEmpty</span>()) {
+            <span class="pl-c">// 工作经历需要关联员工主键</span>
+            <span class="pl-k">for</span> (<span class="pl-smi">EmpExpr</span> <span class="pl-s1">empExpr</span> : <span class="pl-s1">list</span>) {
+                <span class="pl-s1">empExpr</span>.<span class="pl-en">setEmpId</span>(<span class="pl-s1">emp</span>.<span class="pl-en">getId</span>());
             }
-            empExprMapper.insertBatch(list);
+            <span class="pl-s1">empExprMapper</span>.<span class="pl-en">insertBatch</span>(<span class="pl-s1">list</span>);
         }
     }
-}
-</code></pre>
+}</pre></div>
 <p><strong>要点</strong></p>
 <ul>
 <li>先设置 <code class="notranslate">createTime</code>、<code class="notranslate">updateTime</code>。</li>
@@ -1432,12 +1389,11 @@ public class EmpServiceImpl {
 <h4>五、Mapper 层</h4>
 <h5>5.1 员工表 Mapper —— 主键返回</h5>
 <p><code class="notranslate">EmpMapper.java</code>：</p>
-<pre lang="java" class="notranslate"><code class="notranslate">// 添加员工
-@Options(useGeneratedKeys = true, keyProperty = "id") // 获取数据库生成的主键
-@Insert("insert into emp(username, name, gender, phone, job, salary, image, entry_date, dept_id, create_time, update_time) " +
-        "values (#{username},#{name},#{gender},#{phone},#{job},#{salary},#{image},#{entryDate},#{deptId},#{createTime},#{updateTime})")
-public void insert(Emp emp);
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c">// 添加员工</span>
+<span class="pl-c1">@</span><span class="pl-c1">Options</span>(<span class="pl-s1">useGeneratedKeys</span> = <span class="pl-c1">true</span>, <span class="pl-s1">keyProperty</span> = <span class="pl-s">"id"</span>) <span class="pl-c">// 获取数据库生成的主键</span>
+<span class="pl-c1">@</span><span class="pl-c1">Insert</span>(<span class="pl-s">"insert into emp(username, name, gender, phone, job, salary, image, entry_date, dept_id, create_time, update_time) "</span> +
+        <span class="pl-s">"values (#{username},#{name},#{gender},#{phone},#{job},#{salary},#{image},#{entryDate},#{deptId},#{createTime},#{updateTime})"</span>)
+<span class="pl-k">public</span> <span class="pl-smi">void</span> <span class="pl-en">insert</span>(<span class="pl-smi">Emp</span> <span class="pl-s1">emp</span>);</pre></div>
 <p><strong>数据库新方法：主键返回</strong></p>
 <p><code class="notranslate">@Options</code> 的常用属性：</p>
 <markdown-accessiblity-table><table role="table">
@@ -1461,12 +1417,11 @@ public void insert(Emp emp);
 <p>因为 <code class="notranslate">EmpMapper.insert()</code> 的返回值是 <code class="notranslate">void</code>，插入成功与否不能通过返回值判断主键，而是靠 <code class="notranslate">keyProperty</code> 把主键写回传入的 <code class="notranslate">emp</code> 对象。</p>
 <h5>5.2 工作经历 Mapper —— 批量插入</h5>
 <p><code class="notranslate">EmpExprMapper.java</code>：</p>
-<pre lang="java" class="notranslate"><code class="notranslate">@Mapper
-public interface EmpExprMapper {
-    // 批量添加员工工作经历
-    void insertBatch(@Param("exprList") List&lt;EmpExpr&gt; exprList);
-}
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Mapper</span>
+<span class="pl-k">public</span> <span class="pl-k">interface</span> <span class="pl-smi">EmpExprMapper</span> {
+    <span class="pl-c">// 批量添加员工工作经历</span>
+    <span class="pl-smi">void</span> <span class="pl-en">insertBatch</span>(<span class="pl-c1">@</span><span class="pl-c1">Param</span>(<span class="pl-s">"exprList"</span>) <span class="pl-smi">List</span>&lt;<span class="pl-smi">EmpExpr</span>&gt; <span class="pl-s1">exprList</span>);
+}</pre></div>
 <p><strong>要点</strong></p>
 <ul>
 <li>参数必须使用 <code class="notranslate">@Param("exprList")</code> 命名，XML 中的 <code class="notranslate">&lt;foreach collection="exprList"&gt;</code> 才能找到集合。</li>
@@ -1474,25 +1429,23 @@ public interface EmpExprMapper {
 </ul>
 <h4>六、Mapper XML 文件</h4>
 <p><code class="notranslate">EmpExprMapper.xml</code>：</p>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
-&lt;!DOCTYPE mapper
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;?<span class="pl-ent">xml</span><span class="pl-e"> version</span>=<span class="pl-s"><span class="pl-pds">"</span>1.0<span class="pl-pds">"</span></span><span class="pl-e"> encoding</span>=<span class="pl-s"><span class="pl-pds">"</span>UTF-8<span class="pl-pds">"</span></span> ?&gt;
+&lt;!<span class="pl-ent">DOCTYPE</span> <span class="pl-e">mapper</span>
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd"&gt;
-&lt;mapper namespace="com.cyy.tliaswebmanagement.mapper.EmpExprMapper"&gt;
-    &lt;insert id="insertBatch" parameterType="java.util.List"&gt;
+&lt;<span class="pl-ent">mapper</span> <span class="pl-e">namespace</span>=<span class="pl-s"><span class="pl-pds">"</span>com.cyy.tliaswebmanagement.mapper.EmpExprMapper<span class="pl-pds">"</span></span>&gt;
+    &lt;<span class="pl-ent">insert</span> <span class="pl-e">id</span>=<span class="pl-s"><span class="pl-pds">"</span>insertBatch<span class="pl-pds">"</span></span> <span class="pl-e">parameterType</span>=<span class="pl-s"><span class="pl-pds">"</span>java.util.List<span class="pl-pds">"</span></span>&gt;
         insert into emp_expr (emp_id, company, job, begin, end) values
-        &lt;foreach collection="exprList" item="expr" separator=","&gt;
+        &lt;<span class="pl-ent">foreach</span> <span class="pl-e">collection</span>=<span class="pl-s"><span class="pl-pds">"</span>exprList<span class="pl-pds">"</span></span> <span class="pl-e">item</span>=<span class="pl-s"><span class="pl-pds">"</span>expr<span class="pl-pds">"</span></span> <span class="pl-e">separator</span>=<span class="pl-s"><span class="pl-pds">"</span>,<span class="pl-pds">"</span></span>&gt;
             (#{expr.empId}, #{expr.company}, #{expr.job}, #{expr.begin}, #{expr.end})
-        &lt;/foreach&gt;
-    &lt;/insert&gt;
-&lt;/mapper&gt;
-</code></pre>
+        &lt;/<span class="pl-ent">foreach</span>&gt;
+    &lt;/<span class="pl-ent">insert</span>&gt;
+&lt;/<span class="pl-ent">mapper</span>&gt;</pre></div>
 <h4>七、新用到的 XML 标签：foreach</h4>
 <p><code class="notranslate">&lt;foreach&gt;</code> 用于遍历集合，生成批量 SQL。</p>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;foreach collection="exprList" item="expr" separator=","&gt;
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;<span class="pl-ent">foreach</span> <span class="pl-e">collection</span>=<span class="pl-s"><span class="pl-pds">"</span>exprList<span class="pl-pds">"</span></span> <span class="pl-e">item</span>=<span class="pl-s"><span class="pl-pds">"</span>expr<span class="pl-pds">"</span></span> <span class="pl-e">separator</span>=<span class="pl-s"><span class="pl-pds">"</span>,<span class="pl-pds">"</span></span>&gt;
     (#{expr.empId}, #{expr.company}, #{expr.job}, #{expr.begin}, #{expr.end})
-&lt;/foreach&gt;
-</code></pre>
+&lt;/<span class="pl-ent">foreach</span>&gt;</pre></div>
 <p><strong>属性说明</strong></p>
 <markdown-accessiblity-table><table role="table">
 <thead>
@@ -1531,39 +1484,37 @@ public interface EmpExprMapper {
 </tbody>
 </table></markdown-accessiblity-table>
 <p>如果 <code class="notranslate">exprList</code> 中有两条数据，最终生成的 SQL 类似：</p>
-<pre lang="sql" class="notranslate"><code class="notranslate">insert into emp_expr (emp_id, company, job, begin, end) values
-(1, 'A公司', 'Java开发', '2023-01-01', '2024-01-01'),
-(1, 'B公司', '前端开发', '2024-02-01', '2025-02-01')
-</code></pre>
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-k">insert into</span> emp_expr (emp_id, company, job, <span class="pl-k">begin</span>, end) <span class="pl-k">values</span>
+(<span class="pl-c1">1</span>, <span class="pl-s"><span class="pl-pds">'</span>A公司<span class="pl-pds">'</span></span>, <span class="pl-s"><span class="pl-pds">'</span>Java开发<span class="pl-pds">'</span></span>, <span class="pl-s"><span class="pl-pds">'</span>2023-01-01<span class="pl-pds">'</span></span>, <span class="pl-s"><span class="pl-pds">'</span>2024-01-01<span class="pl-pds">'</span></span>),
+(<span class="pl-c1">1</span>, <span class="pl-s"><span class="pl-pds">'</span>B公司<span class="pl-pds">'</span></span>, <span class="pl-s"><span class="pl-pds">'</span>前端开发<span class="pl-pds">'</span></span>, <span class="pl-s"><span class="pl-pds">'</span>2024-02-01<span class="pl-pds">'</span></span>, <span class="pl-s"><span class="pl-pds">'</span>2025-02-01<span class="pl-pds">'</span></span>)</pre></div>
 <h4>八、数据库表结构</h4>
 <p>员工表中 <code class="notranslate">id</code> 是自增主键，所以插入时可以不给 <code class="notranslate">id</code>，由数据库自动生成。</p>
-<pre lang="mysql" class="notranslate"><code class="notranslate">-- 员工表
-create table emp(
-    id int unsigned primary key auto_increment comment 'ID,主键',
-    username varchar(20) not null unique comment '用户名',
-    password varchar(50) default '123456' comment '密码',
-    name varchar(10) not null comment '姓名',
-    gender tinyint unsigned not null comment '性别, 1:男, 2:女',
-    phone char(11) not null unique comment '手机号',
-    job tinyint unsigned comment '职位',
-    salary int unsigned comment '薪资',
-    image varchar(300) comment '头像',
-    entry_date date comment '入职日期',
-    dept_id int unsigned comment '部门ID',
-    create_time datetime comment '创建时间',
-    update_time datetime comment '修改时间'
-) comment '员工表';
+<div class="highlight highlight-source-sql"><pre class="notranslate"><span class="pl-c"><span class="pl-c">--</span> 员工表</span>
+<span class="pl-k">create</span> <span class="pl-k">table</span> <span class="pl-en">emp</span>(
+    id <span class="pl-k">int</span> unsigned <span class="pl-k">primary key</span> auto_increment comment <span class="pl-s"><span class="pl-pds">'</span>ID,主键<span class="pl-pds">'</span></span>,
+    username <span class="pl-k">varchar</span>(<span class="pl-c1">20</span>) <span class="pl-k">not null</span> unique comment <span class="pl-s"><span class="pl-pds">'</span>用户名<span class="pl-pds">'</span></span>,
+    password <span class="pl-k">varchar</span>(<span class="pl-c1">50</span>) default <span class="pl-s"><span class="pl-pds">'</span>123456<span class="pl-pds">'</span></span> comment <span class="pl-s"><span class="pl-pds">'</span>密码<span class="pl-pds">'</span></span>,
+    name <span class="pl-k">varchar</span>(<span class="pl-c1">10</span>) <span class="pl-k">not null</span> comment <span class="pl-s"><span class="pl-pds">'</span>姓名<span class="pl-pds">'</span></span>,
+    gender tinyint unsigned <span class="pl-k">not null</span> comment <span class="pl-s"><span class="pl-pds">'</span>性别, 1:男, 2:女<span class="pl-pds">'</span></span>,
+    phone <span class="pl-k">char</span>(<span class="pl-c1">11</span>) <span class="pl-k">not null</span> unique comment <span class="pl-s"><span class="pl-pds">'</span>手机号<span class="pl-pds">'</span></span>,
+    job tinyint unsigned comment <span class="pl-s"><span class="pl-pds">'</span>职位<span class="pl-pds">'</span></span>,
+    salary <span class="pl-k">int</span> unsigned comment <span class="pl-s"><span class="pl-pds">'</span>薪资<span class="pl-pds">'</span></span>,
+    image <span class="pl-k">varchar</span>(<span class="pl-c1">300</span>) comment <span class="pl-s"><span class="pl-pds">'</span>头像<span class="pl-pds">'</span></span>,
+    entry_date <span class="pl-k">date</span> comment <span class="pl-s"><span class="pl-pds">'</span>入职日期<span class="pl-pds">'</span></span>,
+    dept_id <span class="pl-k">int</span> unsigned comment <span class="pl-s"><span class="pl-pds">'</span>部门ID<span class="pl-pds">'</span></span>,
+    create_time datetime comment <span class="pl-s"><span class="pl-pds">'</span>创建时间<span class="pl-pds">'</span></span>,
+    update_time datetime comment <span class="pl-s"><span class="pl-pds">'</span>修改时间<span class="pl-pds">'</span></span>
+) comment <span class="pl-s"><span class="pl-pds">'</span>员工表<span class="pl-pds">'</span></span>;
 
--- 员工工作经历表
-create table emp_expr(
-    id int unsigned primary key auto_increment comment 'ID, 主键',
-    emp_id int unsigned null comment '员工ID',
-    begin date null comment '开始时间',
-    end date null comment '结束时间',
-    company varchar(50) null comment '公司名称',
-    job varchar(50) null comment '职位'
-) comment '工作经历';
-</code></pre>
+<span class="pl-c"><span class="pl-c">--</span> 员工工作经历表</span>
+<span class="pl-k">create</span> <span class="pl-k">table</span> <span class="pl-en">emp_expr</span>(
+    id <span class="pl-k">int</span> unsigned <span class="pl-k">primary key</span> auto_increment comment <span class="pl-s"><span class="pl-pds">'</span>ID, 主键<span class="pl-pds">'</span></span>,
+    emp_id <span class="pl-k">int</span> unsigned <span class="pl-k">null</span> comment <span class="pl-s"><span class="pl-pds">'</span>员工ID<span class="pl-pds">'</span></span>,
+    <span class="pl-k">begin</span> <span class="pl-k">date</span> <span class="pl-k">null</span> comment <span class="pl-s"><span class="pl-pds">'</span>开始时间<span class="pl-pds">'</span></span>,
+    end <span class="pl-k">date</span> <span class="pl-k">null</span> comment <span class="pl-s"><span class="pl-pds">'</span>结束时间<span class="pl-pds">'</span></span>,
+    company <span class="pl-k">varchar</span>(<span class="pl-c1">50</span>) <span class="pl-k">null</span> comment <span class="pl-s"><span class="pl-pds">'</span>公司名称<span class="pl-pds">'</span></span>,
+    job <span class="pl-k">varchar</span>(<span class="pl-c1">50</span>) <span class="pl-k">null</span> comment <span class="pl-s"><span class="pl-pds">'</span>职位<span class="pl-pds">'</span></span>
+) comment <span class="pl-s"><span class="pl-pds">'</span>工作经历<span class="pl-pds">'</span></span>;</pre></div>
 <h4>九、代码中的注意事项</h4>
 <ol>
 <li>当前 <code class="notranslate">EmpExprMapper.java</code> 中的 <code class="notranslate">insertBatch</code> 方法需要加 <code class="notranslate">@Param("exprList")</code>，否则 XML 的 <code class="notranslate">&lt;foreach collection="exprList"&gt;</code> 会报错。</li>
@@ -1738,117 +1689,104 @@ create table emp_expr(
 <li><strong>持久性（Durability）</strong>：一个事务一旦被提交或回滚，它对数据库的改变将是永久性的，哪怕数据库发生异常，重启之后数据亦然存在。</li>
 </ul>
 <h2>文件上传</h2>
-<pre lang="java" class="notranslate"><code class="notranslate">@Slf4j
-@RestController
-public class UploadController {
-    @PostMapping("/upload")
-    public Result upload(String username,Integer age, MultipartFile file) throws IOException {
-        log.info("接收参数：{}，{}，{}", username, age, file.getOriginalFilename());
-        String originalFilename = file.getOriginalFilename();
-        String extension = originalFilename.substring(originalFilename.lastIndexOf("."));
-        String newFileName = UUID.randomUUID().toString() + "." + extension;
-        file.transferTo(new File("C:/javatmp/upload/" + newFileName));
-        return Result.success();
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Slf4j</span>
+<span class="pl-c1">@</span><span class="pl-c1">RestController</span>
+<span class="pl-k">public</span> <span class="pl-k">class</span> <span class="pl-smi">UploadController</span> {
+    <span class="pl-c1">@</span><span class="pl-c1">PostMapping</span>(<span class="pl-s">"/upload"</span>)
+    <span class="pl-k">public</span> <span class="pl-smi">Result</span> <span class="pl-en">upload</span>(<span class="pl-smi">String</span> <span class="pl-s1">username</span>,<span class="pl-smi">Integer</span> <span class="pl-s1">age</span>, <span class="pl-smi">MultipartFile</span> <span class="pl-s1">file</span>) <span class="pl-k">throws</span> <span class="pl-smi">IOException</span> {
+        <span class="pl-s1">log</span>.<span class="pl-en">info</span>(<span class="pl-s">"接收参数：{}，{}，{}"</span>, <span class="pl-s1">username</span>, <span class="pl-s1">age</span>, <span class="pl-s1">file</span>.<span class="pl-en">getOriginalFilename</span>());
+        <span class="pl-smi">String</span> <span class="pl-s1">originalFilename</span> = <span class="pl-s1">file</span>.<span class="pl-en">getOriginalFilename</span>();
+        <span class="pl-smi">String</span> <span class="pl-s1">extension</span> = <span class="pl-s1">originalFilename</span>.<span class="pl-en">substring</span>(<span class="pl-s1">originalFilename</span>.<span class="pl-en">lastIndexOf</span>(<span class="pl-s">"."</span>));
+        <span class="pl-smi">String</span> <span class="pl-s1">newFileName</span> = <span class="pl-c1">UUID</span>.<span class="pl-en">randomUUID</span>().<span class="pl-en">toString</span>() + <span class="pl-s">"."</span> + <span class="pl-s1">extension</span>;
+        <span class="pl-s1">file</span>.<span class="pl-en">transferTo</span>(<span class="pl-k">new</span> <span class="pl-smi">File</span>(<span class="pl-s">"C:/javatmp/upload/"</span> + <span class="pl-s1">newFileName</span>));
+        <span class="pl-k">return</span> <span class="pl-smi">Result</span>.<span class="pl-en">success</span>();
     }
-}
-</code></pre>
-<pre lang="yaml" class="notranslate"><code class="notranslate">  servlet:
-    multipart:
-      # 最大单个文件大小
-      max-file-size: 10MB
-      # 最大请求大小
-      max-request-size: 100MB
-</code></pre>
+}</pre></div>
+<div class="highlight highlight-source-yaml"><pre class="notranslate">  <span class="pl-ent">servlet</span>:
+    <span class="pl-ent">multipart</span>:
+      <span class="pl-c"><span class="pl-c">#</span> 最大单个文件大小</span>
+      <span class="pl-ent">max-file-size</span>: <span class="pl-s">10MB</span>
+      <span class="pl-c"><span class="pl-c">#</span> 最大请求大小</span>
+      <span class="pl-ent">max-request-size</span>: <span class="pl-s">100MB</span></pre></div>
 <h2>删除员工</h2>
 <h3>Controller接收请求参数</h3>
 <p>请求参数： DELETE /emps?ids=1,2,3</p>
 <p><strong>方式一：在Controller方法中通过数组来接收</strong></p>
 <p>多个参数，默认可以将其封装到一个数组中，需要保证前端传递的参数名 与 方法形参名称保持一致。</p>
-<pre lang="java" class="notranslate"><code class="notranslate">/**
-* 批量删除员工
-*/
-@DeleteMapping
-public Result delete(Integer[] ids){
-    log.info("批量删除部门: ids={} ", Arrays.asList(ids));
-    return Result.success();
-}
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c">/**</span>
+<span class="pl-c">* 批量删除员工</span>
+<span class="pl-c">*/</span>
+<span class="pl-c1">@</span><span class="pl-c1">DeleteMapping</span>
+<span class="pl-k">public</span> <span class="pl-smi">Result</span> <span class="pl-en">delete</span>(<span class="pl-smi">Integer</span>[] <span class="pl-s1">ids</span>){
+    <span class="pl-s1">log</span>.<span class="pl-en">info</span>(<span class="pl-s">"批量删除部门: ids={} "</span>, <span class="pl-smi">Arrays</span>.<span class="pl-en">asList</span>(<span class="pl-s1">ids</span>));
+    <span class="pl-k">return</span> <span class="pl-smi">Result</span>.<span class="pl-en">success</span>();
+}</pre></div>
 <p><strong>方式二：在Controller方法中通过集合来接收</strong></p>
 <p>也可以将其封装到一个List&lt;Integer&gt; 集合中，如果要将其封装到一个集合中，需要在集合前面加上 <code class="notranslate">@RequestParam</code> 注解。</p>
-<pre lang="Java" class="notranslate"><code class="notranslate">/**
-* 批量删除员工
-*/
-@DeleteMapping
-public Result delete(@RequestParam List&lt;Integer&gt; ids){
-    log.info("批量删除部门: ids={} ", ids);
-    empService.deleteByIds(ids);
-    return Result.success();
-}
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c">/**</span>
+<span class="pl-c">* 批量删除员工</span>
+<span class="pl-c">*/</span>
+<span class="pl-c1">@</span><span class="pl-c1">DeleteMapping</span>
+<span class="pl-k">public</span> <span class="pl-smi">Result</span> <span class="pl-en">delete</span>(<span class="pl-c1">@</span><span class="pl-c1">RequestParam</span> <span class="pl-smi">List</span>&lt;<span class="pl-smi">Integer</span>&gt; <span class="pl-s1">ids</span>){
+    <span class="pl-s1">log</span>.<span class="pl-en">info</span>(<span class="pl-s">"批量删除部门: ids={} "</span>, <span class="pl-s1">ids</span>);
+    <span class="pl-s1">empService</span>.<span class="pl-en">deleteByIds</span>(<span class="pl-s1">ids</span>);
+    <span class="pl-k">return</span> <span class="pl-smi">Result</span>.<span class="pl-en">success</span>();
+}</pre></div>
 <h3>员工删除功能代码与报错总结</h3>
 <h4>一、涉及代码</h4>
 <p>删除员工功能涉及 Controller → Service → Mapper 接口 → Mapper XML 四个环节，共五份代码：</p>
 <p><strong>1. Controller：EmpController.java</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">// (批量)删除员工
-@DeleteMapping
-public Result delete(@RequestParam List&lt;Integer&gt; ids) {
-    log.info("删除员工：{}", ids);
-    empServiceImpl.delete(ids);
-    return Result.success();
-}
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c">// (批量)删除员工</span>
+<span class="pl-c1">@</span><span class="pl-c1">DeleteMapping</span>
+<span class="pl-k">public</span> <span class="pl-smi">Result</span> <span class="pl-en">delete</span>(<span class="pl-c1">@</span><span class="pl-c1">RequestParam</span> <span class="pl-smi">List</span>&lt;<span class="pl-smi">Integer</span>&gt; <span class="pl-s1">ids</span>) {
+    <span class="pl-s1">log</span>.<span class="pl-en">info</span>(<span class="pl-s">"删除员工：{}"</span>, <span class="pl-s1">ids</span>);
+    <span class="pl-s1">empServiceImpl</span>.<span class="pl-en">delete</span>(<span class="pl-s1">ids</span>);
+    <span class="pl-k">return</span> <span class="pl-smi">Result</span>.<span class="pl-en">success</span>();
+}</pre></div>
 <p><strong>2. Service 接口：EmpService.java</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">public void delete(List&lt;Integer&gt; ids);
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-k">public</span> <span class="pl-smi">void</span> <span class="pl-en">delete</span>(<span class="pl-smi">List</span>&lt;<span class="pl-smi">Integer</span>&gt; <span class="pl-s1">ids</span>);</pre></div>
 <p><strong>3. Service 实现类：EmpServiceImpl.java</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">// (批量)删除员工
-@Transactional(rollbackFor = {Exception.class})
-public void delete(List&lt;Integer&gt; ids) {
-    empMapper.deleteByIds(ids);
-    empExprMapper.deleteByEmpIds(ids);
-}
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c">// (批量)删除员工</span>
+<span class="pl-c1">@</span><span class="pl-c1">Transactional</span>(<span class="pl-s1">rollbackFor</span> = {<span class="pl-smi">Exception</span>.<span class="pl-k">class</span>})
+<span class="pl-k">public</span> <span class="pl-smi">void</span> <span class="pl-en">delete</span>(<span class="pl-smi">List</span>&lt;<span class="pl-smi">Integer</span>&gt; <span class="pl-s1">ids</span>) {
+    <span class="pl-s1">empMapper</span>.<span class="pl-en">deleteByIds</span>(<span class="pl-s1">ids</span>);
+    <span class="pl-s1">empExprMapper</span>.<span class="pl-en">deleteByEmpIds</span>(<span class="pl-s1">ids</span>);
+}</pre></div>
 <p><strong>4. Mapper 接口：EmpMapper.java</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">// (批量)删除员工
-void deleteByIds(List&lt;Integer&gt; ids);
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c">// (批量)删除员工</span>
+<span class="pl-smi">void</span> <span class="pl-en">deleteByIds</span>(<span class="pl-smi">List</span>&lt;<span class="pl-smi">Integer</span>&gt; <span class="pl-s1">ids</span>);</pre></div>
 <p><strong>5. Mapper XML：EmpMapper.xml</strong></p>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;delete id="deleteByIds"&gt;
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;<span class="pl-ent">delete</span> <span class="pl-e">id</span>=<span class="pl-s"><span class="pl-pds">"</span>deleteByIds<span class="pl-pds">"</span></span>&gt;
     delete from emp where id in
-    &lt;foreach collection="ids" item="id" open="(" separator="," close=")"&gt;
+    &lt;<span class="pl-ent">foreach</span> <span class="pl-e">collection</span>=<span class="pl-s"><span class="pl-pds">"</span>ids<span class="pl-pds">"</span></span> <span class="pl-e">item</span>=<span class="pl-s"><span class="pl-pds">"</span>id<span class="pl-pds">"</span></span> <span class="pl-e">open</span>=<span class="pl-s"><span class="pl-pds">"</span>(<span class="pl-pds">"</span></span> <span class="pl-e">separator</span>=<span class="pl-s"><span class="pl-pds">"</span>,<span class="pl-pds">"</span></span> <span class="pl-e">close</span>=<span class="pl-s"><span class="pl-pds">"</span>)<span class="pl-pds">"</span></span>&gt;
         #{id}
-    &lt;/foreach&gt;
-&lt;/delete&gt;
-</code></pre>
+    &lt;/<span class="pl-ent">foreach</span>&gt;
+&lt;/<span class="pl-ent">delete</span>&gt;</pre></div>
 <p><strong>6. Mapper 接口：EmpExprMapper.java</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">// 根据员工id(批量)删除工作经历
-void deleteByEmpIds(List&lt;Integer&gt; empIds);
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c">// 根据员工id(批量)删除工作经历</span>
+<span class="pl-smi">void</span> <span class="pl-en">deleteByEmpIds</span>(<span class="pl-smi">List</span>&lt;<span class="pl-smi">Integer</span>&gt; <span class="pl-s1">empIds</span>);</pre></div>
 <p><strong>7. Mapper XML：EmpExprMapper.xml</strong></p>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;delete id="deleteByEmpIds"&gt;
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;<span class="pl-ent">delete</span> <span class="pl-e">id</span>=<span class="pl-s"><span class="pl-pds">"</span>deleteByEmpIds<span class="pl-pds">"</span></span>&gt;
     delete from emp_expr where emp_id in
-    &lt;foreach collection="empIds" item="empId" open="(" separator="," close=")"&gt;
+    &lt;<span class="pl-ent">foreach</span> <span class="pl-e">collection</span>=<span class="pl-s"><span class="pl-pds">"</span>empIds<span class="pl-pds">"</span></span> <span class="pl-e">item</span>=<span class="pl-s"><span class="pl-pds">"</span>empId<span class="pl-pds">"</span></span> <span class="pl-e">open</span>=<span class="pl-s"><span class="pl-pds">"</span>(<span class="pl-pds">"</span></span> <span class="pl-e">separator</span>=<span class="pl-s"><span class="pl-pds">"</span>,<span class="pl-pds">"</span></span> <span class="pl-e">close</span>=<span class="pl-s"><span class="pl-pds">"</span>)<span class="pl-pds">"</span></span>&gt;
         #{empId}
-    &lt;/foreach&gt;
-&lt;/delete&gt;
-</code></pre>
+    &lt;/<span class="pl-ent">foreach</span>&gt;
+&lt;/<span class="pl-ent">delete</span>&gt;</pre></div>
 <h4>二、遇到的问题</h4>
 <p>删除员工时报错，核心异常信息为：</p>
-<pre lang="cmd" class="notranslate"><code class="notranslate">org.apache.ibatis.binding.BindingException: Parameter 'ids' not found.
-Available parameters are [arg0, collection, list]
-</code></pre>
+<div class="highlight highlight-source-batchfile"><pre class="notranslate">org.apache.ibatis.binding.BindingException: Parameter 'ids' <span class="pl-k">not</span> found.
+Available parameters are [arg0, collection, list]</pre></div>
 <h4>三、报错原因</h4>
 <p>MyBatis 批量删除的 List 参数没有加 <code class="notranslate">@Param</code> 注解，导致 XML 中 <code class="notranslate">collection="ids"</code> 和 <code class="notranslate">collection="empIds"</code> 无法匹配到参数的名称。</p>
 <p>当方法只有一个 List 参数且未加 <code class="notranslate">@Param</code> 时，MyBatis 只能使用默认别名 <code class="notranslate">list</code> / <code class="notranslate">collection</code> / <code class="notranslate">arg0</code>，找不到 <code class="notranslate">ids</code>，因此抛出 BindingException。</p>
 <h4>四、修复方案</h4>
 <p>在 Mapper 方法参数上添加 <code class="notranslate">@Param</code> 注解，使参数名与 XML 中 <code class="notranslate">collection</code> 的属性值保持一致。</p>
 <p>修改后为：</p>
-<pre lang="java" class="notranslate"><code class="notranslate">// EmpMapper.java
-void deleteByIds(@Param("ids") List&lt;Integer&gt; ids);
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c">// EmpMapper.java</span>
+<span class="pl-smi">void</span> <span class="pl-en">deleteByIds</span>(<span class="pl-c1">@</span><span class="pl-c1">Param</span>(<span class="pl-s">"ids"</span>) <span class="pl-smi">List</span>&lt;<span class="pl-smi">Integer</span>&gt; <span class="pl-s1">ids</span>);
 
-// EmpExprMapper.java
-void deleteByEmpIds(@Param("empIds") List&lt;Integer&gt; empIds);
-</code></pre>
+<span class="pl-c">// EmpExprMapper.java</span>
+<span class="pl-smi">void</span> <span class="pl-en">deleteByEmpIds</span>(<span class="pl-c1">@</span><span class="pl-c1">Param</span>(<span class="pl-s">"empIds"</span>) <span class="pl-smi">List</span>&lt;<span class="pl-smi">Integer</span>&gt; <span class="pl-s1">empIds</span>);</pre></div>
 <h4>五、知识点总结</h4>
 <p>单独使用 <code class="notranslate">List</code> / <code class="notranslate">Collection</code> 作为 Mapper 参数时，建议用 <code class="notranslate">@Param("名字")</code> 显式指定：</p>
 <ul>
@@ -1862,31 +1800,28 @@ void deleteByEmpIds(@Param("empIds") List&lt;Integer&gt; empIds);
 <p>回显员工基本信息，并同时回显该员工的工作经历列表。前端打开"编辑员工"页面时，需要根据 id 一次拿到：员工基本信息 + 部门名称 + 工作经历列表。</p>
 <h4>二、实现方式</h4>
 <p>采用"分别查询再拼装"：先查员工基本信息，再查工作经历，最后把工作经历封装到员工的 <code class="notranslate">exprList</code> 字段中。</p>
-<pre lang="java" class="notranslate"><code class="notranslate">public Emp getById(Integer id) {
-    Emp emp = empMapper.getById(id);                 // 查询员工基本信息（含部门名称）
-    List&lt;EmpExpr&gt; empExprList = getEmpExprByEmpId(id); // 查询工作经历列表
-    emp.setExprList(empExprList);                      // 封装工作经历
-    return emp;
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-k">public</span> <span class="pl-smi">Emp</span> <span class="pl-en">getById</span>(<span class="pl-smi">Integer</span> <span class="pl-s1">id</span>) {
+    <span class="pl-smi">Emp</span> <span class="pl-s1">emp</span> = <span class="pl-s1">empMapper</span>.<span class="pl-en">getById</span>(<span class="pl-s1">id</span>);                 <span class="pl-c">// 查询员工基本信息（含部门名称）</span>
+    <span class="pl-smi">List</span>&lt;<span class="pl-smi">EmpExpr</span>&gt; <span class="pl-s1">empExprList</span> = <span class="pl-en">getEmpExprByEmpId</span>(<span class="pl-s1">id</span>); <span class="pl-c">// 查询工作经历列表</span>
+    <span class="pl-s1">emp</span>.<span class="pl-en">setExprList</span>(<span class="pl-s1">empExprList</span>);                      <span class="pl-c">// 封装工作经历</span>
+    <span class="pl-k">return</span> <span class="pl-s1">emp</span>;
 }
 
-public List&lt;EmpExpr&gt; getEmpExprByEmpId(Integer id) {
-    return empExprMapper.getByEmpId(id);
-}
-</code></pre>
+<span class="pl-k">public</span> <span class="pl-smi">List</span>&lt;<span class="pl-smi">EmpExpr</span>&gt; <span class="pl-en">getEmpExprByEmpId</span>(<span class="pl-smi">Integer</span> <span class="pl-s1">id</span>) {
+    <span class="pl-k">return</span> <span class="pl-s1">empExprMapper</span>.<span class="pl-en">getByEmpId</span>(<span class="pl-s1">id</span>);
+}</pre></div>
 <h4>三、涉及的 SQL</h4>
 <p>员工基本信息（<code class="notranslate">EmpMapper.xml</code>）通过 LEFT JOIN 拿到部门名称：</p>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;select id="getById" resultType="com.cyy.tliaswebmanagement.pojo.Emp"&gt;
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;<span class="pl-ent">select</span> <span class="pl-e">id</span>=<span class="pl-s"><span class="pl-pds">"</span>getById<span class="pl-pds">"</span></span> <span class="pl-e">resultType</span>=<span class="pl-s"><span class="pl-pds">"</span>com.cyy.tliaswebmanagement.pojo.Emp<span class="pl-pds">"</span></span>&gt;
     select e.*, d.name as deptName
     from emp e
     left join dept d on e.dept_id = d.id
     where e.id = #{id}
-&lt;/select&gt;
-</code></pre>
+&lt;/<span class="pl-ent">select</span>&gt;</pre></div>
 <p>工作经历列表（<code class="notranslate">EmpExprMapper.xml</code>）按 emp_id 查询并按开始时间排序：</p>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;select id="getByEmpId" resultType="com.cyy.tliaswebmanagement.pojo.EmpExpr"&gt;
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;<span class="pl-ent">select</span> <span class="pl-e">id</span>=<span class="pl-s"><span class="pl-pds">"</span>getByEmpId<span class="pl-pds">"</span></span> <span class="pl-e">resultType</span>=<span class="pl-s"><span class="pl-pds">"</span>com.cyy.tliaswebmanagement.pojo.EmpExpr<span class="pl-pds">"</span></span>&gt;
     select * from emp_expr where emp_id = #{empId} order by begin
-&lt;/select&gt;
-</code></pre>
+&lt;/<span class="pl-ent">select</span>&gt;</pre></div>
 <h4>四、实体字段</h4>
 <ul>
 <li><code class="notranslate">Emp</code> 中新增 <code class="notranslate">deptName</code>（部门名称）和 <code class="notranslate">exprList</code>（工作经历列表），均为非表字段，只用于回显。</li>
@@ -1903,49 +1838,45 @@ public List&lt;EmpExpr&gt; getEmpExprByEmpId(Integer id) {
 <p>修改员工基本信息，同时更新员工的工作经历列表。前端提交的是一个包含 <code class="notranslate">exprList</code> 的 <code class="notranslate">Emp</code> 对象。</p>
 <h4>二、实现方式</h4>
 <p>采用"先删后增"的方式更新工作经历，并用事务保证整体成功或整体回滚。</p>
-<pre lang="java" class="notranslate"><code class="notranslate">@Transactional(rollbackFor = Exception.class)
-public void update(Emp emp) {
-    emp.setUpdateTime(LocalDateTime.now());
-    empMapper.update(emp);
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">Transactional</span>(<span class="pl-s1">rollbackFor</span> = <span class="pl-smi">Exception</span>.<span class="pl-k">class</span>)
+<span class="pl-k">public</span> <span class="pl-smi">void</span> <span class="pl-en">update</span>(<span class="pl-smi">Emp</span> <span class="pl-s1">emp</span>) {
+    <span class="pl-s1">emp</span>.<span class="pl-en">setUpdateTime</span>(<span class="pl-smi">LocalDateTime</span>.<span class="pl-en">now</span>());
+    <span class="pl-s1">empMapper</span>.<span class="pl-en">update</span>(<span class="pl-s1">emp</span>);
 
-    // 删除该员工原有的全部工作经历
-    empExprMapper.deleteByEmpIds(Collections.singletonList(emp.getId()));
+    <span class="pl-c">// 删除该员工原有的全部工作经历</span>
+    <span class="pl-s1">empExprMapper</span>.<span class="pl-en">deleteByEmpIds</span>(<span class="pl-smi">Collections</span>.<span class="pl-en">singletonList</span>(<span class="pl-s1">emp</span>.<span class="pl-en">getId</span>()));
 
-    // 批量插入前端传回的工作经历
-    List&lt;EmpExpr&gt; exprList = emp.getExprList();
-    if (exprList != null &amp;&amp; !exprList.isEmpty()) {
-        for (EmpExpr expr : exprList) {
-            expr.setEmpId(emp.getId());
+    <span class="pl-c">// 批量插入前端传回的工作经历</span>
+    <span class="pl-smi">List</span>&lt;<span class="pl-smi">EmpExpr</span>&gt; <span class="pl-s1">exprList</span> = <span class="pl-s1">emp</span>.<span class="pl-en">getExprList</span>();
+    <span class="pl-k">if</span> (<span class="pl-s1">exprList</span> != <span class="pl-c1">null</span> &amp;&amp; !<span class="pl-s1">exprList</span>.<span class="pl-en">isEmpty</span>()) {
+        <span class="pl-k">for</span> (<span class="pl-smi">EmpExpr</span> <span class="pl-s1">expr</span> : <span class="pl-s1">exprList</span>) {
+            <span class="pl-s1">expr</span>.<span class="pl-en">setEmpId</span>(<span class="pl-s1">emp</span>.<span class="pl-en">getId</span>());
         }
-        empExprMapper.insertBatch(exprList);
+        <span class="pl-s1">empExprMapper</span>.<span class="pl-en">insertBatch</span>(<span class="pl-s1">exprList</span>);
     }
-}
-</code></pre>
+}</pre></div>
 <h4>三、涉及的 SQL</h4>
 <p>修改员工基本信息（<code class="notranslate">EmpMapper.xml</code>），注意<strong>不更新 create_time</strong>，避免把创建时间清空：</p>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;update id="update"&gt;
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;<span class="pl-ent">update</span> <span class="pl-e">id</span>=<span class="pl-s"><span class="pl-pds">"</span>update<span class="pl-pds">"</span></span>&gt;
     update emp set username = #{username}, name = #{name}, gender = #{gender},
            phone = #{phone}, job = #{job}, salary = #{salary}, image = #{image},
            entry_date = #{entryDate}, dept_id = #{deptId}, update_time = #{updateTime}
     where id = #{id}
-&lt;/update&gt;
-</code></pre>
+&lt;/<span class="pl-ent">update</span>&gt;</pre></div>
 <p>删除旧工作经历（<code class="notranslate">EmpExprMapper.xml</code>）：</p>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;delete id="deleteByEmpIds"&gt;
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;<span class="pl-ent">delete</span> <span class="pl-e">id</span>=<span class="pl-s"><span class="pl-pds">"</span>deleteByEmpIds<span class="pl-pds">"</span></span>&gt;
     delete from emp_expr where emp_id in
-    &lt;foreach collection="empIds" item="empId" open="(" separator="," close=")"&gt;
+    &lt;<span class="pl-ent">foreach</span> <span class="pl-e">collection</span>=<span class="pl-s"><span class="pl-pds">"</span>empIds<span class="pl-pds">"</span></span> <span class="pl-e">item</span>=<span class="pl-s"><span class="pl-pds">"</span>empId<span class="pl-pds">"</span></span> <span class="pl-e">open</span>=<span class="pl-s"><span class="pl-pds">"</span>(<span class="pl-pds">"</span></span> <span class="pl-e">separator</span>=<span class="pl-s"><span class="pl-pds">"</span>,<span class="pl-pds">"</span></span> <span class="pl-e">close</span>=<span class="pl-s"><span class="pl-pds">"</span>)<span class="pl-pds">"</span></span>&gt;
         #{empId}
-    &lt;/foreach&gt;
-&lt;/delete&gt;
-</code></pre>
+    &lt;/<span class="pl-ent">foreach</span>&gt;
+&lt;/<span class="pl-ent">delete</span>&gt;</pre></div>
 <p>批量插入新工作经历（<code class="notranslate">EmpExprMapper.xml</code>）：</p>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;insert id="insertBatch" parameterType="java.util.List"&gt;
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;<span class="pl-ent">insert</span> <span class="pl-e">id</span>=<span class="pl-s"><span class="pl-pds">"</span>insertBatch<span class="pl-pds">"</span></span> <span class="pl-e">parameterType</span>=<span class="pl-s"><span class="pl-pds">"</span>java.util.List<span class="pl-pds">"</span></span>&gt;
     insert into emp_expr (emp_id, company, job, begin, end) values
-    &lt;foreach collection="exprList" item="expr" separator=","&gt;
+    &lt;<span class="pl-ent">foreach</span> <span class="pl-e">collection</span>=<span class="pl-s"><span class="pl-pds">"</span>exprList<span class="pl-pds">"</span></span> <span class="pl-e">item</span>=<span class="pl-s"><span class="pl-pds">"</span>expr<span class="pl-pds">"</span></span> <span class="pl-e">separator</span>=<span class="pl-s"><span class="pl-pds">"</span>,<span class="pl-pds">"</span></span>&gt;
         (#{expr.empId}, #{expr.company}, #{expr.job}, #{expr.begin}, #{expr.end})
-    &lt;/foreach&gt;
-&lt;/insert&gt;
-</code></pre>
+    &lt;/<span class="pl-ent">foreach</span>&gt;
+&lt;/<span class="pl-ent">insert</span>&gt;</pre></div>
 <h4>四、遇到的问题及解决</h4>
 <ul>
 <li>
@@ -1970,23 +1901,22 @@ public void update(Emp emp) {
 </ul>
 <h3>修改员工-程序优化</h3>
 <p><strong>动态sql</strong></p>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;update id="update"&gt;
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;<span class="pl-ent">update</span> <span class="pl-e">id</span>=<span class="pl-s"><span class="pl-pds">"</span>update<span class="pl-pds">"</span></span>&gt;
         update emp
-        &lt;set&gt;
-            &lt;if test="username != null and username != ''"&gt;username = #{username},&lt;/if&gt;
-            &lt;if test="name != null and name != ''"&gt;name = #{name},&lt;/if&gt;
-            &lt;if test="gender != null"&gt;gender = #{gender},&lt;/if&gt;
-            &lt;if test="phone != null and phone != ''"&gt;phone = #{phone},&lt;/if&gt;
-            &lt;if test="job != null"&gt;job = #{job},&lt;/if&gt;
-            &lt;if test="salary != null"&gt;salary = #{salary},&lt;/if&gt;
-            &lt;if test="image != null and image != ''"&gt;image = #{image},&lt;/if&gt;
-            &lt;if test="entryDate != null"&gt;entry_date = #{entryDate},&lt;/if&gt;
-            &lt;if test="deptId != null"&gt;dept_id = #{deptId},&lt;/if&gt;
-            &lt;if test="updateTime != null"&gt;update_time = #{updateTime},&lt;/if&gt;
-        &lt;/set&gt;
+        &lt;<span class="pl-ent">set</span>&gt;
+            &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>username != null and username != ''<span class="pl-pds">"</span></span>&gt;username = #{username},&lt;/<span class="pl-ent">if</span>&gt;
+            &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>name != null and name != ''<span class="pl-pds">"</span></span>&gt;name = #{name},&lt;/<span class="pl-ent">if</span>&gt;
+            &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>gender != null<span class="pl-pds">"</span></span>&gt;gender = #{gender},&lt;/<span class="pl-ent">if</span>&gt;
+            &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>phone != null and phone != ''<span class="pl-pds">"</span></span>&gt;phone = #{phone},&lt;/<span class="pl-ent">if</span>&gt;
+            &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>job != null<span class="pl-pds">"</span></span>&gt;job = #{job},&lt;/<span class="pl-ent">if</span>&gt;
+            &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>salary != null<span class="pl-pds">"</span></span>&gt;salary = #{salary},&lt;/<span class="pl-ent">if</span>&gt;
+            &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>image != null and image != ''<span class="pl-pds">"</span></span>&gt;image = #{image},&lt;/<span class="pl-ent">if</span>&gt;
+            &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>entryDate != null<span class="pl-pds">"</span></span>&gt;entry_date = #{entryDate},&lt;/<span class="pl-ent">if</span>&gt;
+            &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>deptId != null<span class="pl-pds">"</span></span>&gt;dept_id = #{deptId},&lt;/<span class="pl-ent">if</span>&gt;
+            &lt;<span class="pl-ent">if</span> <span class="pl-e">test</span>=<span class="pl-s"><span class="pl-pds">"</span>updateTime != null<span class="pl-pds">"</span></span>&gt;update_time = #{updateTime},&lt;/<span class="pl-ent">if</span>&gt;
+        &lt;/<span class="pl-ent">set</span>&gt;
         where id = #{id}
-    &lt;/update&gt;
-</code></pre>
+    &lt;/<span class="pl-ent">update</span>&gt;</pre></div>
 <p><strong>&lt;set&gt;标签</strong></p>
 <ul>
 <li>会自动生成set关键字</li>
@@ -1995,64 +1925,62 @@ public void update(Emp emp) {
 <h2>全局异常处理</h2>
 <p><strong>当前异常处理</strong>：未作处理</p>
 <p><strong>全局异常处理器</strong></p>
-<pre lang="java" class="notranslate"><code class="notranslate">/**
- * 全局异常处理器
- */
-@Slf4j
-@RestControllerAdvice
-public class GlobalExceptionHandler {
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c">/**</span>
+<span class="pl-c"> * 全局异常处理器</span>
+<span class="pl-c"> */</span>
+<span class="pl-c1">@</span><span class="pl-c1">Slf4j</span>
+<span class="pl-c1">@</span><span class="pl-c1">RestControllerAdvice</span>
+<span class="pl-k">public</span> <span class="pl-k">class</span> <span class="pl-smi">GlobalExceptionHandler</span> {
 
-    /**
-     * 处理参数类型不匹配异常
-     *
-     * @param e 参数类型不匹配异常
-     * @return 统一的错误结果
-     */
-    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
-    public Result handleTypeMismatch(MethodArgumentTypeMismatchException e) {
-        log.warn("参数类型不匹配: {}", e.getMessage());
-        return Result.error("参数类型不匹配，请检查请求参数");
+    <span class="pl-c">/**</span>
+<span class="pl-c">     * 处理参数类型不匹配异常</span>
+<span class="pl-c">     *</span>
+<span class="pl-c">     * @param e 参数类型不匹配异常</span>
+<span class="pl-c">     * @return 统一的错误结果</span>
+<span class="pl-c">     */</span>
+    <span class="pl-c1">@</span><span class="pl-c1">ExceptionHandler</span>(<span class="pl-smi">MethodArgumentTypeMismatchException</span>.<span class="pl-k">class</span>)
+    <span class="pl-k">public</span> <span class="pl-smi">Result</span> <span class="pl-en">handleTypeMismatch</span>(<span class="pl-smi">MethodArgumentTypeMismatchException</span> <span class="pl-s1">e</span>) {
+        <span class="pl-s1">log</span>.<span class="pl-en">warn</span>(<span class="pl-s">"参数类型不匹配: {}"</span>, <span class="pl-s1">e</span>.<span class="pl-en">getMessage</span>());
+        <span class="pl-k">return</span> <span class="pl-smi">Result</span>.<span class="pl-en">error</span>(<span class="pl-s">"参数类型不匹配，请检查请求参数"</span>);
     }
 
 
-    /**
-     * 处理重复键异常
-     *
-     * @param e 重复键异常
-     * @return 统一的错误结果
-     */
-    @ExceptionHandler(DuplicateKeyException.class)
-    public Result handleDup(DuplicateKeyException e) {
-        log.warn("重复键异常: {}", e.getMessage());
-        return Result.error("数据已存在，请检查输入");
+    <span class="pl-c">/**</span>
+<span class="pl-c">     * 处理重复键异常</span>
+<span class="pl-c">     *</span>
+<span class="pl-c">     * @param e 重复键异常</span>
+<span class="pl-c">     * @return 统一的错误结果</span>
+<span class="pl-c">     */</span>
+    <span class="pl-c1">@</span><span class="pl-c1">ExceptionHandler</span>(<span class="pl-smi">DuplicateKeyException</span>.<span class="pl-k">class</span>)
+    <span class="pl-k">public</span> <span class="pl-smi">Result</span> <span class="pl-en">handleDup</span>(<span class="pl-smi">DuplicateKeyException</span> <span class="pl-s1">e</span>) {
+        <span class="pl-s1">log</span>.<span class="pl-en">warn</span>(<span class="pl-s">"重复键异常: {}"</span>, <span class="pl-s1">e</span>.<span class="pl-en">getMessage</span>());
+        <span class="pl-k">return</span> <span class="pl-smi">Result</span>.<span class="pl-en">error</span>(<span class="pl-s">"数据已存在，请检查输入"</span>);
     }
 
-    /**
-     * 处理请求体绑定/校验异常
-     *
-     * @param e 参数校验异常
-     * @return 统一的错误结果
-     */
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public Result handleValid(MethodArgumentNotValidException e) {
-        log.warn("参数校验失败: {}", e.getMessage());
-        return Result.error("参数校验失败，请检查请求参数");
+    <span class="pl-c">/**</span>
+<span class="pl-c">     * 处理请求体绑定/校验异常</span>
+<span class="pl-c">     *</span>
+<span class="pl-c">     * @param e 参数校验异常</span>
+<span class="pl-c">     * @return 统一的错误结果</span>
+<span class="pl-c">     */</span>
+    <span class="pl-c1">@</span><span class="pl-c1">ExceptionHandler</span>(<span class="pl-smi">MethodArgumentNotValidException</span>.<span class="pl-k">class</span>)
+    <span class="pl-k">public</span> <span class="pl-smi">Result</span> <span class="pl-en">handleValid</span>(<span class="pl-smi">MethodArgumentNotValidException</span> <span class="pl-s1">e</span>) {
+        <span class="pl-s1">log</span>.<span class="pl-en">warn</span>(<span class="pl-s">"参数校验失败: {}"</span>, <span class="pl-s1">e</span>.<span class="pl-en">getMessage</span>());
+        <span class="pl-k">return</span> <span class="pl-smi">Result</span>.<span class="pl-en">error</span>(<span class="pl-s">"参数校验失败，请检查请求参数"</span>);
     }
 
-    /**
-     * 处理通用异常（兜底）
-     *
-     * @param e 异常对象
-     * @return 统一的错误结果
-     */
-    @ExceptionHandler(Exception.class)
-    public Result handleException(Exception e) {
-        log.error("系统异常", e);
-        return Result.error("系统异常，请联系管理员");
+    <span class="pl-c">/**</span>
+<span class="pl-c">     * 处理通用异常（兜底）</span>
+<span class="pl-c">     *</span>
+<span class="pl-c">     * @param e 异常对象</span>
+<span class="pl-c">     * @return 统一的错误结果</span>
+<span class="pl-c">     */</span>
+    <span class="pl-c1">@</span><span class="pl-c1">ExceptionHandler</span>(<span class="pl-smi">Exception</span>.<span class="pl-k">class</span>)
+    <span class="pl-k">public</span> <span class="pl-smi">Result</span> <span class="pl-en">handleException</span>(<span class="pl-smi">Exception</span> <span class="pl-s1">e</span>) {
+        <span class="pl-s1">log</span>.<span class="pl-en">error</span>(<span class="pl-s">"系统异常"</span>, <span class="pl-s1">e</span>);
+        <span class="pl-k">return</span> <span class="pl-smi">Result</span>.<span class="pl-en">error</span>(<span class="pl-s">"系统异常，请联系管理员"</span>);
     }
-}
-
-</code></pre>
+}</pre></div>
 <p><strong>如何定义一个全局异常处理器?</strong></p>
 <ul>
 <li>@RestControllerAdvice = @ControllerAdvice + <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/responsebody/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/responsebody">@responsebody</a></li>
@@ -2069,58 +1997,53 @@ public class GlobalExceptionHandler {
 <li>返回 <code class="notranslate">JobOption</code> 对象，包含 <code class="notranslate">jobList</code>（职位名称列表）和 <code class="notranslate">dataList</code>（人数列表）。</li>
 </ul>
 <h4>3. Mapper 查询</h4>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;select id="countJob" resultType="java.util.HashMap"&gt;
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;<span class="pl-ent">select</span> <span class="pl-e">id</span>=<span class="pl-s"><span class="pl-pds">"</span>countJob<span class="pl-pds">"</span></span> <span class="pl-e">resultType</span>=<span class="pl-s"><span class="pl-pds">"</span>java.util.HashMap<span class="pl-pds">"</span></span>&gt;
     select job, count(*) as count
     from emp
     group by job
-&lt;/select&gt;
-</code></pre>
+&lt;/<span class="pl-ent">select</span>&gt;</pre></div>
 <h4>4. Service 逻辑</h4>
-<pre lang="java" class="notranslate"><code class="notranslate">public JobOption countJob() {
-    List&lt;Map&lt;String, Object&gt;&gt; list = empMapper.countJob();
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-k">public</span> <span class="pl-smi">JobOption</span> <span class="pl-en">countJob</span>() {
+    <span class="pl-smi">List</span>&lt;<span class="pl-smi">Map</span>&lt;<span class="pl-smi">String</span>, <span class="pl-smi">Object</span>&gt;&gt; <span class="pl-s1">list</span> = <span class="pl-s1">empMapper</span>.<span class="pl-en">countJob</span>();
 
-    Map&lt;Integer, String&gt; jobNameMap = new HashMap&lt;&gt;();
-    jobNameMap.put(1, "班主任");
-    jobNameMap.put(2, "讲师");
-    jobNameMap.put(3, "学工主管");
-    jobNameMap.put(4, "教研主管");
-    jobNameMap.put(5, "咨询师");
+    <span class="pl-smi">Map</span>&lt;<span class="pl-smi">Integer</span>, <span class="pl-smi">String</span>&gt; <span class="pl-s1">jobNameMap</span> = <span class="pl-k">new</span> <span class="pl-smi">HashMap</span>&lt;&gt;();
+    <span class="pl-s1">jobNameMap</span>.<span class="pl-en">put</span>(<span class="pl-c1">1</span>, <span class="pl-s">"班主任"</span>);
+    <span class="pl-s1">jobNameMap</span>.<span class="pl-en">put</span>(<span class="pl-c1">2</span>, <span class="pl-s">"讲师"</span>);
+    <span class="pl-s1">jobNameMap</span>.<span class="pl-en">put</span>(<span class="pl-c1">3</span>, <span class="pl-s">"学工主管"</span>);
+    <span class="pl-s1">jobNameMap</span>.<span class="pl-en">put</span>(<span class="pl-c1">4</span>, <span class="pl-s">"教研主管"</span>);
+    <span class="pl-s1">jobNameMap</span>.<span class="pl-en">put</span>(<span class="pl-c1">5</span>, <span class="pl-s">"咨询师"</span>);
 
-    List&lt;String&gt; jobList = new ArrayList&lt;&gt;();
-    List&lt;Integer&gt; dataList = new ArrayList&lt;&gt;();
-    for (Map&lt;String, Object&gt; map : list) {
-        Integer jobId = toInteger(map.get("job"));
-        String jobName = jobNameMap.getOrDefault(jobId, String.valueOf(jobId));
-        jobList.add(jobName);
-        dataList.add(toInteger(map.get("count")));
+    <span class="pl-smi">List</span>&lt;<span class="pl-smi">String</span>&gt; <span class="pl-s1">jobList</span> = <span class="pl-k">new</span> <span class="pl-smi">ArrayList</span>&lt;&gt;();
+    <span class="pl-smi">List</span>&lt;<span class="pl-smi">Integer</span>&gt; <span class="pl-s1">dataList</span> = <span class="pl-k">new</span> <span class="pl-smi">ArrayList</span>&lt;&gt;();
+    <span class="pl-k">for</span> (<span class="pl-smi">Map</span>&lt;<span class="pl-smi">String</span>, <span class="pl-smi">Object</span>&gt; <span class="pl-s1">map</span> : <span class="pl-s1">list</span>) {
+        <span class="pl-smi">Integer</span> <span class="pl-s1">jobId</span> = <span class="pl-en">toInteger</span>(<span class="pl-s1">map</span>.<span class="pl-en">get</span>(<span class="pl-s">"job"</span>));
+        <span class="pl-smi">String</span> <span class="pl-s1">jobName</span> = <span class="pl-s1">jobNameMap</span>.<span class="pl-en">getOrDefault</span>(<span class="pl-s1">jobId</span>, <span class="pl-smi">String</span>.<span class="pl-en">valueOf</span>(<span class="pl-s1">jobId</span>));
+        <span class="pl-s1">jobList</span>.<span class="pl-en">add</span>(<span class="pl-s1">jobName</span>);
+        <span class="pl-s1">dataList</span>.<span class="pl-en">add</span>(<span class="pl-en">toInteger</span>(<span class="pl-s1">map</span>.<span class="pl-en">get</span>(<span class="pl-s">"count"</span>)));
     }
-    return new JobOption(jobList, dataList);
-}
-</code></pre>
+    <span class="pl-k">return</span> <span class="pl-k">new</span> <span class="pl-smi">JobOption</span>(<span class="pl-s1">jobList</span>, <span class="pl-s1">dataList</span>);
+}</pre></div>
 <h4>5. 封装类 JobOption</h4>
-<pre lang="java" class="notranslate"><code class="notranslate">public class JobOption {
-    private List&lt;String&gt; jobList;   // 职位名称列表
-    private List&lt;Integer&gt; dataList; // 对应人数列表
-}
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-k">public</span> <span class="pl-k">class</span> <span class="pl-smi">JobOption</span> {
+    <span class="pl-k">private</span> <span class="pl-smi">List</span>&lt;<span class="pl-smi">String</span>&gt; <span class="pl-s1">jobList</span>;   <span class="pl-c">// 职位名称列表</span>
+    <span class="pl-k">private</span> <span class="pl-smi">List</span>&lt;<span class="pl-smi">Integer</span>&gt; <span class="pl-s1">dataList</span>; <span class="pl-c">// 对应人数列表</span>
+}</pre></div>
 <h4>6. Controller 接口</h4>
-<pre lang="java" class="notranslate"><code class="notranslate">@GetMapping("/empJobData")
-public Result getEmpJobData() {
-    JobOption jobOption = empServiceImpl.countJob();
-    return Result.success(jobOption);
-}
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">GetMapping</span>(<span class="pl-s">"/empJobData"</span>)
+<span class="pl-k">public</span> <span class="pl-smi">Result</span> <span class="pl-en">getEmpJobData</span>() {
+    <span class="pl-smi">JobOption</span> <span class="pl-s1">jobOption</span> = <span class="pl-s1">empServiceImpl</span>.<span class="pl-en">countJob</span>();
+    <span class="pl-k">return</span> <span class="pl-smi">Result</span>.<span class="pl-en">success</span>(<span class="pl-s1">jobOption</span>);
+}</pre></div>
 <h4>7. 返回示例</h4>
 <p>请求 <code class="notranslate">GET /report/empJobData</code>：</p>
-<pre lang="json" class="notranslate"><code class="notranslate">{
-  "code": 1,
-  "msg": "success",
-  "data": {
-    "jobList": ["班主任", "讲师", "教研主管"],
-    "dataList": [15, 23, 8]
+<div class="highlight highlight-source-json"><pre class="notranslate">{
+  <span class="pl-ent">"code"</span>: <span class="pl-c1">1</span>,
+  <span class="pl-ent">"msg"</span>: <span class="pl-s"><span class="pl-pds">"</span>success<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"data"</span>: {
+    <span class="pl-ent">"jobList"</span>: [<span class="pl-s"><span class="pl-pds">"</span>班主任<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>讲师<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>教研主管<span class="pl-pds">"</span></span>],
+    <span class="pl-ent">"dataList"</span>: [<span class="pl-c1">15</span>, <span class="pl-c1">23</span>, <span class="pl-c1">8</span>]
   }
-}
-</code></pre>
+}</pre></div>
 <hr>
 <h3>性别统计</h3>
 <h4>1. 目标</h4>
@@ -2132,68 +2055,63 @@ public Result getEmpJobData() {
 <li>返回 <code class="notranslate">List&lt;Map&lt;String, Object&gt;&gt;</code>，每项包含 <code class="notranslate">name</code>（性别名称）和 <code class="notranslate">value</code>（人数），适配前端 ECharts 的 <code class="notranslate">name/value</code> 结构。</li>
 </ul>
 <h4>3. Mapper 查询</h4>
-<pre lang="xml" class="notranslate"><code class="notranslate">&lt;select id="countGender" resultType="java.util.Map"&gt;
+<div class="highlight highlight-text-xml"><pre class="notranslate">&lt;<span class="pl-ent">select</span> <span class="pl-e">id</span>=<span class="pl-s"><span class="pl-pds">"</span>countGender<span class="pl-pds">"</span></span> <span class="pl-e">resultType</span>=<span class="pl-s"><span class="pl-pds">"</span>java.util.Map<span class="pl-pds">"</span></span>&gt;
     select gender, count(*) as count
     from emp
     group by gender
-&lt;/select&gt;
-</code></pre>
+&lt;/<span class="pl-ent">select</span>&gt;</pre></div>
 <h4>4. Service 逻辑</h4>
-<pre lang="java" class="notranslate"><code class="notranslate">public List&lt;Map&lt;String, Object&gt;&gt; countGender() {
-    List&lt;Map&lt;String, Object&gt;&gt; list = empMapper.countGender();
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-k">public</span> <span class="pl-smi">List</span>&lt;<span class="pl-smi">Map</span>&lt;<span class="pl-smi">String</span>, <span class="pl-smi">Object</span>&gt;&gt; <span class="pl-en">countGender</span>() {
+    <span class="pl-smi">List</span>&lt;<span class="pl-smi">Map</span>&lt;<span class="pl-smi">String</span>, <span class="pl-smi">Object</span>&gt;&gt; <span class="pl-s1">list</span> = <span class="pl-s1">empMapper</span>.<span class="pl-en">countGender</span>();
 
-    Map&lt;Integer, String&gt; genderNameMap = new HashMap&lt;&gt;();
-    genderNameMap.put(1, "男");
-    genderNameMap.put(2, "女");
+    <span class="pl-smi">Map</span>&lt;<span class="pl-smi">Integer</span>, <span class="pl-smi">String</span>&gt; <span class="pl-s1">genderNameMap</span> = <span class="pl-k">new</span> <span class="pl-smi">HashMap</span>&lt;&gt;();
+    <span class="pl-s1">genderNameMap</span>.<span class="pl-en">put</span>(<span class="pl-c1">1</span>, <span class="pl-s">"男"</span>);
+    <span class="pl-s1">genderNameMap</span>.<span class="pl-en">put</span>(<span class="pl-c1">2</span>, <span class="pl-s">"女"</span>);
 
-    List&lt;Map&lt;String, Object&gt;&gt; result = new ArrayList&lt;&gt;();
-    for (Map&lt;String, Object&gt; map : list) {
-        Integer genderId = toInteger(map.get("gender"));
-        String genderName = genderNameMap.getOrDefault(genderId, String.valueOf(genderId));
+    <span class="pl-smi">List</span>&lt;<span class="pl-smi">Map</span>&lt;<span class="pl-smi">String</span>, <span class="pl-smi">Object</span>&gt;&gt; <span class="pl-s1">result</span> = <span class="pl-k">new</span> <span class="pl-smi">ArrayList</span>&lt;&gt;();
+    <span class="pl-k">for</span> (<span class="pl-smi">Map</span>&lt;<span class="pl-smi">String</span>, <span class="pl-smi">Object</span>&gt; <span class="pl-s1">map</span> : <span class="pl-s1">list</span>) {
+        <span class="pl-smi">Integer</span> <span class="pl-s1">genderId</span> = <span class="pl-en">toInteger</span>(<span class="pl-s1">map</span>.<span class="pl-en">get</span>(<span class="pl-s">"gender"</span>));
+        <span class="pl-smi">String</span> <span class="pl-s1">genderName</span> = <span class="pl-s1">genderNameMap</span>.<span class="pl-en">getOrDefault</span>(<span class="pl-s1">genderId</span>, <span class="pl-smi">String</span>.<span class="pl-en">valueOf</span>(<span class="pl-s1">genderId</span>));
 
-        Map&lt;String, Object&gt; item = new HashMap&lt;&gt;();
-        item.put("name", genderName);
-        item.put("value", toInteger(map.get("count")));
-        result.add(item);
+        <span class="pl-smi">Map</span>&lt;<span class="pl-smi">String</span>, <span class="pl-smi">Object</span>&gt; <span class="pl-s1">item</span> = <span class="pl-k">new</span> <span class="pl-smi">HashMap</span>&lt;&gt;();
+        <span class="pl-s1">item</span>.<span class="pl-en">put</span>(<span class="pl-s">"name"</span>, <span class="pl-s1">genderName</span>);
+        <span class="pl-s1">item</span>.<span class="pl-en">put</span>(<span class="pl-s">"value"</span>, <span class="pl-en">toInteger</span>(<span class="pl-s1">map</span>.<span class="pl-en">get</span>(<span class="pl-s">"count"</span>)));
+        <span class="pl-s1">result</span>.<span class="pl-en">add</span>(<span class="pl-s1">item</span>);
     }
-    return result;
-}
-</code></pre>
+    <span class="pl-k">return</span> <span class="pl-s1">result</span>;
+}</pre></div>
 <h4>5. Controller 接口</h4>
-<pre lang="java" class="notranslate"><code class="notranslate">@GetMapping("/empGenderData")
-public Result getEmpGenderData() {
-    List&lt;Map&lt;String, Object&gt;&gt; genderData = empServiceImpl.countGender();
-    return Result.success(genderData);
-}
-</code></pre>
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-c1">@</span><span class="pl-c1">GetMapping</span>(<span class="pl-s">"/empGenderData"</span>)
+<span class="pl-k">public</span> <span class="pl-smi">Result</span> <span class="pl-en">getEmpGenderData</span>() {
+    <span class="pl-smi">List</span>&lt;<span class="pl-smi">Map</span>&lt;<span class="pl-smi">String</span>, <span class="pl-smi">Object</span>&gt;&gt; <span class="pl-s1">genderData</span> = <span class="pl-s1">empServiceImpl</span>.<span class="pl-en">countGender</span>();
+    <span class="pl-k">return</span> <span class="pl-smi">Result</span>.<span class="pl-en">success</span>(<span class="pl-s1">genderData</span>);
+}</pre></div>
 <h4>6. 返回示例</h4>
 <p>请求 <code class="notranslate">GET /report/empGenderData</code>：</p>
-<pre lang="json" class="notranslate"><code class="notranslate">{
-  "code": 1,
-  "msg": "success",
-  "data": [
-    { "name": "男", "value": 15 },
-    { "name": "女", "value": 23 }
+<div class="highlight highlight-source-json"><pre class="notranslate">{
+  <span class="pl-ent">"code"</span>: <span class="pl-c1">1</span>,
+  <span class="pl-ent">"msg"</span>: <span class="pl-s"><span class="pl-pds">"</span>success<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"data"</span>: [
+    { <span class="pl-ent">"name"</span>: <span class="pl-s"><span class="pl-pds">"</span>男<span class="pl-pds">"</span></span>, <span class="pl-ent">"value"</span>: <span class="pl-c1">15</span> },
+    { <span class="pl-ent">"name"</span>: <span class="pl-s"><span class="pl-pds">"</span>女<span class="pl-pds">"</span></span>, <span class="pl-ent">"value"</span>: <span class="pl-c1">23</span> }
   ]
-}
-</code></pre>
+}</pre></div>
 <hr>
 <h3>公共辅助方法</h3>
 <p>两个统计都用到了 <code class="notranslate">toInteger</code> 安全转换：</p>
-<pre lang="java" class="notranslate"><code class="notranslate">private Integer toInteger(Object value) {
-    if (value instanceof Number) {
-        return ((Number) value).intValue();
+<div class="highlight highlight-source-java"><pre class="notranslate"><span class="pl-k">private</span> <span class="pl-smi">Integer</span> <span class="pl-en">toInteger</span>(<span class="pl-smi">Object</span> <span class="pl-s1">value</span>) {
+    <span class="pl-k">if</span> (<span class="pl-s1">value</span> <span class="pl-k">instanceof</span> <span class="pl-smi">Number</span>) {
+        <span class="pl-k">return</span> ((<span class="pl-smi">Number</span>) <span class="pl-s1">value</span>).<span class="pl-en">intValue</span>();
     }
-    if (value != null) {
-        try {
-            return Integer.parseInt(value.toString());
-        } catch (NumberFormatException ignored) {
-            // 忽略转换失败
+    <span class="pl-k">if</span> (<span class="pl-s1">value</span> != <span class="pl-c1">null</span>) {
+        <span class="pl-k">try</span> {
+            <span class="pl-k">return</span> <span class="pl-smi">Integer</span>.<span class="pl-en">parseInt</span>(<span class="pl-s1">value</span>.<span class="pl-en">toString</span>());
+        } <span class="pl-k">catch</span> (<span class="pl-smi">NumberFormatException</span> <span class="pl-s1">ignored</span>) {
+            <span class="pl-c">// 忽略转换失败</span>
         }
     }
-    return null;
-}
-</code></pre>
+    <span class="pl-k">return</span> <span class="pl-c1">null</span>;
+}</pre></div>
 <p>作用：把 MyBatis 从数据库查回的 <code class="notranslate">Object</code>（可能是 Integer、Long、String）安全转成 <code class="notranslate">Integer</code>，避免 <code class="notranslate">ClassCastException</code>。</p>
 <h3>关键知识点</h3>
 <ul>
